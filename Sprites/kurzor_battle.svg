@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Vrstva_2" data-name="Vrstva 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26.16 26.16">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #62bfb4;
+      }
+    </style>
+  </defs>
+  <g id="Vrstva_1-2" data-name="Vrstva 1">
+    <rect class="cls-1" x="10" y="21.95" width="6.16" height="2.27" transform="translate(-10 36.16) rotate(-90)"/>
+    <rect class="cls-1" x="10" y="1.95" width="6.16" height="2.27" transform="translate(10 16.16) rotate(-90)"/>
+    <rect class="cls-1" x="20" y="11.95" width="6.16" height="2.27"/>
+    <rect class="cls-1" y="11.95" width="6.16" height="2.27"/>
+  </g>
+</svg>

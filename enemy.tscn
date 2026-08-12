@@ -1,0 +1,72 @@
+[gd_scene load_steps=9 format=3 uid="uid://dbtcscamefcu5"]
+
+[ext_resource type="Texture2D" uid="uid://sajpg7eqfftm" path="res://Sprites/Enemy1.svg" id="1_2obs2"]
+[ext_resource type="Script" path="res://enemy.gd" id="1_e2koj"]
+[ext_resource type="PackedScene" uid="uid://b60v25ndmx56a" path="res://machine_gun.tscn" id="2_2c7ap"]
+[ext_resource type="Resource" uid="uid://b7hfg0tori8kw" path="res://goap.tres" id="2_ybluc"]
+[ext_resource type="PackedScene" uid="uid://cj6ebidnofvug" path="res://hp_bar.tscn" id="4_85prj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qm7i5"]
+radius = 110.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w7rsu"]
+radius = 1200.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_enhxx"]
+font_size = 30
+
+[node name="Enemy" type="Node2D"]
+
+[node name="Enemy" type="CharacterBody2D" parent="."]
+collision_layer = 9
+collision_mask = 11
+motion_mode = 1
+script = ExtResource("1_e2koj")
+goap = ExtResource("2_ybluc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy"]
+rotation = 1.5708
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_2obs2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy"]
+visible = false
+shape = SubResource("CircleShape2D_qm7i5")
+
+[node name="MachineGun" parent="Enemy" instance=ExtResource("2_2c7ap")]
+position = Vector2(7, 0)
+
+[node name="Area2D" type="Area2D" parent="Enemy"]
+collision_layer = 0
+collision_mask = 11
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_w7rsu")
+
+[node name="RayCast2D" type="RayCast2D" parent="Enemy"]
+target_position = Vector2(800, 0)
+collision_mask = 3
+hit_from_inside = true
+
+[node name="HP_bar" parent="." node_paths=PackedStringArray("parent") instance=ExtResource("4_85prj")]
+offset_left = -46.0
+offset_top = 142.0
+offset_right = 48.0
+offset_bottom = 158.0
+parent = NodePath("../Enemy")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_enhxx")
+
+[node name="Label2" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 42.0
+label_settings = SubResource("LabelSettings_enhxx")
+
+[connection signal="body_entered" from="Enemy/Area2D" to="Enemy" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Enemy/Area2D" to="Enemy" method="_on_area_2d_body_exited"]
+
+[editable path="Enemy/MachineGun"]

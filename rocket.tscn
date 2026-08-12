@@ -1,0 +1,405 @@
+[gd_scene load_steps=13 format=3 uid="uid://bbawnqmjjcjfx"]
+
+[ext_resource type="Script" path="res://rocket.gd" id="1_sh2ih"]
+[ext_resource type="Texture2D" uid="uid://byv5214kkup63" path="res://Sprites/Raketa1.svg" id="2_6lwyp"]
+[ext_resource type="Texture2D" uid="uid://c5p8ijjkjpxor" path="res://Sprites/Raketa2.svg" id="3_lw2jw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0n0ll"]
+radius = 6.0
+height = 50.0
+
+[sub_resource type="Gradient" id="Gradient_e8i3g"]
+offsets = PackedFloat32Array(0, 0.118902, 1)
+colors = PackedColorArray(0.79, 0.79, 0.79, 0, 0.65, 0.65, 0.65, 1, 0.31, 0.31, 0.31, 1)
+
+[sub_resource type="Gradient" id="Gradient_3wond"]
+offsets = PackedFloat32Array(0, 0.713812, 1)
+colors = PackedColorArray(1, 1, 0, 1, 0.968057, 5.99228e-06, 1.34766e-06, 1, 0.980392, 0.356863, 0, 0.337255)
+
+[sub_resource type="Animation" id="Animation_r5d7t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Leva:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.633333),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2, -6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Leva:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.633333),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.453786]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Prava:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(-0.633333),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.453786]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Prava:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(-0.633333),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2, 6)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Smoke:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Plamen:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hlavni:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.07, 0.07)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Leva:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.07, -0.07)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Prava:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.07, 0.07)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".:anim_velocity")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Area2D:monitoring")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_fwlf1"]
+resource_name = "Unwrap"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Leva:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2, -6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Leva:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.453786, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Prava:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.453786, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Prava:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2, 6)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Smoke:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Plamen:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hlavni:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.07, 0.07)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Leva:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.07, -0.07)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Prava:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.07, 0.07)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".:anim_velocity")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.2, 1),
+"transitions": PackedFloat32Array(1.5, 2, 1),
+"update": 0,
+"values": [500.0, 200.0, 800.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Area2D:monitoring")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8iuww"]
+_data = {
+"RESET": SubResource("Animation_r5d7t"),
+"Unwrap": SubResource("Animation_fwlf1")
+}
+
+[sub_resource type="Gradient" id="Gradient_c7wl5"]
+colors = PackedColorArray(0.966667, 1, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7rx40"]
+gradient = SubResource("Gradient_c7wl5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yrvaf"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 200.0
+initial_velocity_max = 400.0
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 6.0
+color_ramp = SubResource("GradientTexture1D_7rx40")
+
+[node name="Rocket" type="Node2D"]
+
+[node name="Rocket" type="CharacterBody2D" parent="." groups=["rocket"]]
+z_index = -2
+collision_layer = 4
+collision_mask = 11
+script = ExtResource("1_sh2ih")
+
+[node name="Hlavni" type="Sprite2D" parent="Rocket"]
+position = Vector2(-1, 0)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("2_6lwyp")
+
+[node name="Leva" type="Sprite2D" parent="Rocket"]
+z_index = -1
+position = Vector2(-2, -6)
+rotation = -0.453786
+scale = Vector2(0.07, -0.07)
+texture = ExtResource("3_lw2jw")
+offset = Vector2(-157.143, 71.4286)
+
+[node name="Prava" type="Sprite2D" parent="Rocket"]
+z_index = -1
+position = Vector2(-2, 6)
+rotation = 0.453786
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("3_lw2jw")
+offset = Vector2(-157.143, 71.4286)
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="Rocket"]
+visible = false
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_0n0ll")
+disabled = true
+
+[node name="Smoke" type="CPUParticles2D" parent="Rocket"]
+position = Vector2(-30, 0)
+emitting = false
+amount = 400
+lifetime = 5.0
+lifetime_randomness = 0.5
+emission_shape = 1
+emission_sphere_radius = 2.78
+direction = Vector2(-1, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 5.0
+scale_amount_min = 4.0
+scale_amount_max = 6.0
+color_ramp = SubResource("Gradient_e8i3g")
+
+[node name="Plamen" type="CPUParticles2D" parent="Rocket"]
+position = Vector2(-30, 0)
+emitting = false
+amount = 80
+lifetime = 0.5
+lifetime_randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(-1, 0)
+spread = 8.04
+gravity = Vector2(0, 0)
+initial_velocity_min = 193.28
+initial_velocity_max = 285.72
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.882353, 0, 1)
+color_ramp = SubResource("Gradient_3wond")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Rocket"]
+libraries = {
+"": SubResource("AnimationLibrary_8iuww")
+}
+
+[node name="Boom" type="GPUParticles2D" parent="Rocket"]
+emitting = false
+amount = 500
+process_material = SubResource("ParticleProcessMaterial_yrvaf")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.8
+randomness = 0.2
+
+[node name="Area2D" type="Area2D" parent="Rocket"]
+collision_mask = 11
+monitoring = false
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="Rocket/Area2D"]
+visible = false
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_0n0ll")
+
+[connection signal="finished" from="Rocket/Smoke" to="Rocket" method="_on_smoke_finished"]
+[connection signal="body_entered" from="Rocket/Area2D" to="Rocket" method="_on_area_2d_body_entered"]

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Vrstva_2" data-name="Vrstva 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 565.82 551.48">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #585b5b;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4 {
+        stroke: #1d1d1b;
+        stroke-width: 2px;
+      }
+
+      .cls-1, .cls-3 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-2, .cls-3 {
+        fill: #db0078;
+      }
+
+      .cls-2, .cls-4 {
+        stroke-linejoin: bevel;
+      }
+
+      .cls-4 {
+        fill: #8a2986;
+      }
+    </style>
+  </defs>
+  <g id="Vrstva_1-2" data-name="Vrstva 1">
+    <polygon class="cls-3" points="282.56 2 1.54 488.74 1.01 550.46 141.57 548.03 208.82 449.11 342.94 446.36 420.36 537.48 564.79 534.72 563.57 488.74 282.56 2"/>
+    <g>
+      <rect class="cls-1" x="214.9" y="449.18" width="62.14" height="82.23"/>
+      <rect class="cls-1" x="273.93" y="449.18" width="62.14" height="82.23"/>
+    </g>
+    <polygon class="cls-4" points="466.77 324.02 340.73 324.02 282.26 429.29 225.73 324.02 97.76 324.02 284.47 197.53 466.77 324.02"/>
+    <polygon class="cls-2" points="466.77 324.02 284.47 197.53 97.76 324.02 282.26 4.46 466.77 324.02"/>
+  </g>
+</svg>

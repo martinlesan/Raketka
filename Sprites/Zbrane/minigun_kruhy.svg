@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Vrstva_2" data-name="Vrstva 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 159.57 40.45">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #585b5b;
+      }
+    </style>
+  </defs>
+  <g id="Vrstva_1-2" data-name="Vrstva 1">
+    <g>
+      <g>
+        <rect class="cls-1" x="149.99" y="1" width="8.58" height="38.45"/>
+        <path d="M159.57,40.45h-10.58V0h10.58v40.45ZM150.99,38.45h6.58V2h-6.58v36.45Z"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="134.36" y="1" width="8.58" height="38.45"/>
+        <path d="M143.94,40.45h-10.58V0h10.58v40.45ZM135.36,38.45h6.58V2h-6.58v36.45Z"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="65.86" y="1" width="8.58" height="38.45"/>
+        <path d="M75.44,40.45h-10.58V0h10.58v40.45ZM66.86,38.45h6.58V2h-6.58v36.45Z"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="1" y="1" width="8.58" height="38.45"/>
+        <path d="M10.58,40.45H0V0h10.58v40.45ZM2,38.45h6.58V2H2v36.45Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

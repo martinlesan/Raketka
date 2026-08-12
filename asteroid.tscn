@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3 uid="uid://bva67hy75es3n"]
+
+[ext_resource type="Texture2D" uid="uid://b6ffopf2m7wm2" path="res://Sprites/Asteroid.svg" id="1_4y57g"]
+[ext_resource type="Script" path="res://asteroid.gd" id="1_8n6fm"]
+[ext_resource type="PackedScene" uid="uid://cj6ebidnofvug" path="res://hp_bar.tscn" id="3_lwrg5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fqnwd"]
+radius = 108.046
+
+[node name="Asteroid" type="Node2D"]
+
+[node name="Asteroid" type="RigidBody2D" parent="." groups=["asteroid", "barrier"]]
+collision_layer = 2
+collision_mask = 2
+gravity_scale = 0.0
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_8n6fm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Asteroid"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_4y57g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Asteroid"]
+shape = SubResource("CircleShape2D_fqnwd")
+
+[node name="Area2D" type="Area2D" parent="Asteroid"]
+linear_damp_space_override = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Asteroid/Area2D"]
+shape = SubResource("CircleShape2D_fqnwd")
+
+[node name="cotuvubecje" type="Label" parent="Asteroid"]
+visible = false
+offset_left = -131.0
+offset_top = 122.0
+offset_right = 139.0
+offset_bottom = 517.0
+autowrap_mode = 2
+
+[node name="HP_bar" parent="." node_paths=PackedStringArray("parent") instance=ExtResource("3_lwrg5")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = 122.0
+offset_right = 54.0
+offset_bottom = 139.0
+parent = NodePath("../Asteroid")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="input_event" from="Asteroid/Area2D" to="Asteroid" method="_on_area_2d_input_event"]

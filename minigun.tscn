@@ -1,0 +1,310 @@
+[gd_scene load_steps=13 format=3 uid="uid://8thifi1osy4"]
+
+[ext_resource type="Texture2D" uid="uid://dng25qnpfnymq" path="res://Sprites/Zbrane/minigun_telo.svg" id="1_h6qma"]
+[ext_resource type="Script" path="res://minigun.gd" id="1_nxla4"]
+[ext_resource type="Texture2D" uid="uid://tse44kdeb804" path="res://Sprites/Zbrane/minigun_kruhy.svg" id="2_4xfku"]
+[ext_resource type="Texture2D" uid="uid://b6ej6mq4jqqn6" path="res://Sprites/Zbrane/minigun_hlaven.svg" id="3_cfe7q"]
+[ext_resource type="Texture2D" uid="uid://7vb51g33g4xc" path="res://Raketka8.svg" id="4_agg7d"]
+[ext_resource type="AudioStream" uid="uid://dgst2hqg8y75w" path="res://Zvuky/Minigun_shot.wav" id="7_2evrf"]
+[ext_resource type="AudioStream" uid="uid://bq7vhvd6kk1x8" path="res://Zvuky/Minigun_rolling.wav" id="8_k61ud"]
+[ext_resource type="AudioStream" uid="uid://do5vjo3y2awns" path="res://Zvuky/Minigun_start_rolling.wav" id="9_ndyj4"]
+
+[sub_resource type="Animation" id="Animation_k2ufh"]
+resource_name = "Extend"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Telo/Kruhy:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-520, 0), Vector2(-520, 0), Vector2(300, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Telo:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.523599, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ro2b7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Telo/Kruhy/Hlaven1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(740, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Telo/Kruhy/Hlaven2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(740, -40)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Telo/Kruhy/Hlaven3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(740, -40)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Telo/Kruhy/Hlaven4:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(740, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Telo/Kruhy/Hlaven5:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(740, 40)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Telo/Kruhy/Hlaven6:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(740, 40)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Telo/Kruhy:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-820, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Telo:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.523599]
+}
+
+[sub_resource type="Animation" id="Animation_3tngf"]
+resource_name = "Shooting"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Telo/Kruhy/Hlaven1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4, 0.6, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(740, 0), Vector2(740, -40), Vector2(740, -60), Vector2(740, -40), Vector2(740, 0), Vector2(740, 40), Vector2(740, 60), Vector2(740, 40)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Telo/Kruhy/Hlaven2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.6, 0.7, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(740, -40), Vector2(740, -60), Vector2(740, -40), Vector2(740, 0), Vector2(740, 40), Vector2(740, 60), Vector2(740, 40), Vector2(740, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Telo/Kruhy/Hlaven3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.5, 0.6, 0.8, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(740, -40), Vector2(740, 0), Vector2(740, 40), Vector2(740, 60), Vector2(740, 40), Vector2(740, 0), Vector2(740, -40), Vector2(740, -60)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Telo/Kruhy/Hlaven4:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4, 0.6, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(740, 0), Vector2(740, 40), Vector2(740, 60), Vector2(740, 40), Vector2(740, 0), Vector2(740, -40), Vector2(740, -60), Vector2(740, -40)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Telo/Kruhy/Hlaven5:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.6, 0.7, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(740, 40), Vector2(740, 60), Vector2(740, 40), Vector2(740, 0), Vector2(740, -40), Vector2(740, -60), Vector2(740, -40), Vector2(740, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Telo/Kruhy/Hlaven6:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(740, 40), Vector2(740, 0), Vector2(740, -40), Vector2(740, -60), Vector2(740, -40), Vector2(740, 0), Vector2(740, 40), Vector2(740, 60)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8n7p7"]
+_data = {
+"Extend": SubResource("Animation_k2ufh"),
+"RESET": SubResource("Animation_ro2b7"),
+"Shooting": SubResource("Animation_3tngf")
+}
+
+[node name="Minigun" type="Node2D"]
+z_index = -1
+position = Vector2(43, 16)
+scale = Vector2(0.05, 0.05)
+script = ExtResource("1_nxla4")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+z_index = -10
+offset_left = -3487.0
+offset_top = -1995.0
+offset_right = 4742.0
+offset_bottom = 1869.0
+
+[node name="Telo" type="Sprite2D" parent="."]
+position = Vector2(-300, 0)
+rotation = -0.523599
+texture = ExtResource("1_h6qma")
+offset = Vector2(300, 0)
+
+[node name="Kruhy" type="Sprite2D" parent="Telo"]
+z_index = -1
+position = Vector2(-820, 0)
+texture = ExtResource("2_4xfku")
+offset = Vector2(724, 0)
+
+[node name="Hlaven6" type="Sprite2D" parent="Telo/Kruhy"]
+z_index = -1
+position = Vector2(740, 40)
+texture = ExtResource("3_cfe7q")
+
+[node name="Hlaven5" type="Sprite2D" parent="Telo/Kruhy"]
+z_index = -2
+position = Vector2(740, 40)
+texture = ExtResource("3_cfe7q")
+
+[node name="Hlaven4" type="Sprite2D" parent="Telo/Kruhy"]
+z_index = -2
+position = Vector2(740, 0)
+texture = ExtResource("3_cfe7q")
+
+[node name="Hlaven3" type="Sprite2D" parent="Telo/Kruhy"]
+z_index = -2
+position = Vector2(740, -40)
+texture = ExtResource("3_cfe7q")
+
+[node name="Hlaven2" type="Sprite2D" parent="Telo/Kruhy"]
+z_index = -1
+position = Vector2(740, -40)
+texture = ExtResource("3_cfe7q")
+
+[node name="Hlaven1" type="Sprite2D" parent="Telo/Kruhy"]
+z_index = -2
+position = Vector2(740, 0)
+texture = ExtResource("3_cfe7q")
+
+[node name="Spawn_bullet" type="Node2D" parent="Telo/Kruhy"]
+position = Vector2(1600, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_8n7p7")
+}
+speed_scale = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimationPlayer"]
+visible = false
+position = Vector2(16.995, 0)
+scale = Vector2(0.045, 0.045)
+texture = ExtResource("4_agg7d")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.04
+
+[node name="AudioShot" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_2evrf")
+
+[node name="AudioRolling" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_k61ud")
+
+[node name="AudioStartRolling" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_ndyj4")
+max_polyphony = 4
+
+[node name="Timer_reload" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer_reload" to="." method="_on_timer_reload_timeout"]

@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0a5d51dj4odq"]
+
+[ext_resource type="Script" path="res://waves_level.gd" id="1_1ls5d"]
+[ext_resource type="PackedScene" uid="uid://ewsrsyhseibv" path="res://player.tscn" id="1_ultqb"]
+[ext_resource type="Script" path="res://Hvezdy.gd" id="2_mu0s7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fhcxg"]
+size = Vector2(18000, 10000)
+
+[node name="game" type="Node2D"]
+script = ExtResource("1_1ls5d")
+
+[node name="Hvezdy" type="Node2D" parent="."]
+script = ExtResource("2_mu0s7")
+
+[node name="Player" parent="." instance=ExtResource("1_ultqb")]
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_fhcxg")
+
+[node name="TimerSpawnAsteroids" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[node name="TimerSpawnEnemies" type="Timer" parent="."]
+wait_time = 120.0
+autostart = true
+
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="TimerSpawnAsteroids" to="." method="_on_timer_spawn_asteroids_timeout"]
+[connection signal="timeout" from="TimerSpawnEnemies" to="." method="_on_timer_spawn_enemies_timeout"]

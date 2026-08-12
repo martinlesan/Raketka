@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Vrstva_2" data-name="Vrstva 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104.09 32.73">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #1d1d1b;
+      }
+
+      .cls-2 {
+        fill: #62bfb4;
+      }
+    </style>
+  </defs>
+  <g id="Vrstva_1-2" data-name="Vrstva 1">
+    <g>
+      <polygon class="cls-2" points="101.58 30.22 2.5 30.2 2.51 2.5 35.69 2.51 37.64 14.53 101.59 14.55 101.58 30.22"/>
+      <path class="cls-1" d="M104.08,32.73l-104.08-.03V0s37.82.01,37.82.01l1.95,12.02,64.32.02v20.67ZM5,27.7l94.08.03v-10.67s-63.57-.02-63.57-.02l-1.95-12.02H5.01s0,22.69,0,22.69Z"/>
+    </g>
+  </g>
+</svg>

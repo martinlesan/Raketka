@@ -1,0 +1,175 @@
+[gd_scene load_steps=20 format=3 uid="uid://c43qbsr7npcgh"]
+
+[ext_resource type="Script" path="res://Hvezdy.gd" id="1_6i3by"]
+[ext_resource type="Texture2D" uid="uid://bamhm0b7orsuu" path="res://Sprites/Vesmir.svg" id="2_il4v0"]
+[ext_resource type="PackedScene" uid="uid://ewsrsyhseibv" path="res://player.tscn" id="3_c6h4s"]
+[ext_resource type="Script" path="res://FPS.gd" id="4_hu7t8"]
+[ext_resource type="PackedScene" uid="uid://b358n5fkkiayy" path="res://meteorit.tscn" id="5_ng80j"]
+[ext_resource type="PackedScene" uid="uid://bva67hy75es3n" path="res://asteroid.tscn" id="6_we76u"]
+[ext_resource type="PackedScene" uid="uid://dbtcscamefcu5" path="res://enemy.tscn" id="7_nrdtf"]
+[ext_resource type="PackedScene" uid="uid://cnb8tj8mxqwce" path="res://bullet.tscn" id="8_fjumq"]
+[ext_resource type="Texture2D" uid="uid://bsyn1ulduio3e" path="res://Sprites/Materialy/zlato.svg" id="9_8ns2v"]
+[ext_resource type="Texture2D" uid="uid://cjt4sgnf8m4v7" path="res://Sprites/Materialy/zlato_normal.svg" id="10_g0aro"]
+[ext_resource type="Texture2D" uid="uid://0yuw2wgunvh4" path="res://Sprites/Materialy/zlato_cernabiila2.svg" id="11_bk1n6"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a6rqi"]
+texture = ExtResource("2_il4v0")
+texture_region_size = Vector2i(4402, 3161)
+142:105/0 = 0
+141:104/0 = 0
+140:103/0 = 0
+140:102/0 = 0
+139:101/0 = 0
+138:100/0 = 0
+137:99/0 = 0
+137:98/0 = 0
+136:97/0 = 0
+135:96/0 = 0
+135:92/0 = 0
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_phvhc"]
+tile_size = Vector2i(4402, 3161)
+sources/0 = SubResource("TileSetAtlasSource_a6rqi")
+
+[sub_resource type="LabelSettings" id="LabelSettings_cqu26"]
+font_size = 30
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_823mn"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_iupvs"]
+diffuse_texture = ExtResource("9_8ns2v")
+normal_texture = ExtResource("10_g0aro")
+specular_texture = ExtResource("11_bk1n6")
+specular_color = Color(0.98, 0.98, 0.98, 1)
+specular_shininess = 0.0
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_7v70h"]
+polygon = PackedVector2Array(-6, 1, -8, 2, -8, 4, -7, 5, -5, 5, -4, 4, -4, 3, -4, 2)
+
+[sub_resource type="Gradient" id="Gradient_h7yme"]
+offsets = PackedFloat32Array(0, 0.686747)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_02fha"]
+gradient = SubResource("Gradient_h7yme")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="game" type="Node2D"]
+
+[node name="Hvezdy" type="Node2D" parent="."]
+script = ExtResource("1_6i3by")
+
+[node name="TileMap" type="TileMap" parent="."]
+visible = false
+z_index = -5
+scale = Vector2(0.2, 0.2)
+tile_set = SubResource("TileSet_phvhc")
+format = 2
+layer_0/tile_data = PackedInt32Array(-1, 0, 0, -65536, 0, 0, 0, 0, 0, 65535, 0, 0, 65534, 0, 0, -2, 0, 0, -65538, 0, 0, -65537, 0, 0, -131072, 0, 0, -131071, 0, 0, -65535, 0, 0, 1, 0, 0, 65537, 0, 0, 65536, 0, 0, 131071, 0, 0, 131070, 0, 0, 131069, 0, 0, 65533, 0, 0, -3, 0, 0, -65539, 0, 0, -131075, 0, 0, -131074, 0, 0, -131073, 0, 0, -196608, 0, 0, -196607, 0, 0, -196606, 0, 0, -131070, 0, 0, -65534, 0, 0, 2, 0, 0, 65538, 0, 0, 131074, 0, 0, 131073, 0, 0, 131072, 0, 0, 196607, 0, 0, 196606, 0, 0, 131068, 0, 0, 65532, 0, 0, -4, 0, 0, -65540, 0, 0, -131076, 0, 0, -196612, 0, 0, -196611, 0, 0, -196610, 0, 0, -196609, 0, 0, -262144, 0, 0, -262143, 0, 0, -262142, 0, 0, -262141, 0, 0, -196605, 0, 0, -196604, 0, 0, -131068, 0, 0, -131069, 0, 0, -65533, 0, 0, 3, 0, 0, 65539, 0, 0, 131075, 0, 0, 196605, 0, 0, 196604, 0, 0, 131076, 0, 0, 65540, 0, 0, 4, 0, 0, -65532, 0, 0, -262140, 0, 0, 196612, 0, 0, 196611, 0, 0, 196610, 0, 0, 196609, 0, 0, 196608, 0, 0, 262143, 0, 0, 262142, 0, 0, 262141, 0, 0, 262140, 0, 0, 196603, 0, 0, 131067, 0, 0, 65531, 0, 0, -5, 0, 0, -65541, 0, 0, -131077, 0, 0, -196613, 0, 0, 262139, 0, 0)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+visible = false
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(4402, 3161)
+
+[node name="Vesmir" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+z_index = -5
+texture = ExtResource("2_il4v0")
+
+[node name="Player" parent="." instance=ExtResource("3_c6h4s")]
+position = Vector2(294, 204)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="FPS" type="Label" parent="CanvasLayer"]
+offset_right = 148.0
+offset_bottom = 60.0
+label_settings = SubResource("LabelSettings_cqu26")
+script = ExtResource("4_hu7t8")
+
+[node name="Meteorit" parent="." instance=ExtResource("5_ng80j")]
+position = Vector2(430, 298)
+physics_material_override = SubResource("PhysicsMaterial_823mn")
+linear_velocity = Vector2(30, 0)
+
+[node name="Meteorit2" parent="." instance=ExtResource("5_ng80j")]
+position = Vector2(843, 311)
+linear_velocity = Vector2(-117.23, 0)
+
+[node name="Asteroid" parent="." instance=ExtResource("6_we76u")]
+
+[node name="Asteroid2" parent="." instance=ExtResource("6_we76u")]
+position = Vector2(192, 450)
+
+[node name="Asteroid3" parent="." instance=ExtResource("6_we76u")]
+position = Vector2(645, -13)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+visible = false
+color = Color(0.281986, 0.281986, 0.281986, 1)
+
+[node name="Asteroid4" parent="." instance=ExtResource("6_we76u")]
+position = Vector2(113, -346)
+
+[node name="Asteroid5" parent="." instance=ExtResource("6_we76u")]
+position = Vector2(675, -304)
+
+[node name="Asteroid6" parent="." instance=ExtResource("6_we76u")]
+position = Vector2(221, -617)
+
+[node name="Enemy" parent="." instance=ExtResource("7_nrdtf")]
+position = Vector2(395, -242)
+
+[node name="Enemy2" parent="." instance=ExtResource("7_nrdtf")]
+position = Vector2(-223, 370)
+
+[node name="Enemy3" parent="." instance=ExtResource("7_nrdtf")]
+position = Vector2(653, 480)
+
+[node name="Asteroid7" parent="." instance=ExtResource("6_we76u")]
+position = Vector2(216, 765)
+
+[node name="Asteroid8" parent="." instance=ExtResource("6_we76u")]
+position = Vector2(490, 910)
+
+[node name="Bullet" parent="." instance=ExtResource("8_fjumq")]
+position = Vector2(310, 140)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+z_index = -10
+offset_left = -3371.0
+offset_top = -1375.0
+offset_right = 4395.0
+offset_bottom = 2250.0
+color = Color(0.0627451, 0.0470588, 0.0941176, 1)
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(1279, 319)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D"]
+light_mask = 3
+scale = Vector2(0.7, 0.7)
+texture = SubResource("CanvasTexture_iupvs")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Node2D"]
+visible = false
+occluder = SubResource("OccluderPolygon2D_7v70h")
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/LightOccluder2D"]
+visible = false
+position = Vector2(-4, -2)
+polygon = PackedVector2Array(-4, -6, 2, 1, -7, -2)
+
+[node name="PointLight2D" type="PointLight2D" parent="Node2D"]
+visible = false
+position = Vector2(43, 10)
+shadow_enabled = true
+shadow_filter_smooth = 8.3
+texture = SubResource("GradientTexture2D_02fha")
+texture_scale = 2.26
+
+[editable path="Asteroid"]

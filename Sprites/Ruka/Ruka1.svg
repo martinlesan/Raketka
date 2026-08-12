@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Vrstva_2" data-name="Vrstva 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 159.94 33.63">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #585b5b;
+      }
+
+      .cls-2 {
+        fill: #1d1d1b;
+      }
+    </style>
+  </defs>
+  <g id="Vrstva_1-2" data-name="Vrstva 1">
+    <g>
+      <rect class="cls-1" x="2" y="8.45" width="139.09" height="17.11"/>
+      <path class="cls-2" d="M143.09,27.56H0V6.45h143.09v21.11ZM4,23.56h135.09v-13.11H4v13.11Z"/>
+    </g>
+    <g>
+      <circle class="cls-1" cx="143.13" cy="16.82" r="14.82"/>
+      <path class="cls-2" d="M143.13,33.63c-9.27,0-16.82-7.54-16.82-16.82S133.85,0,143.13,0s16.82,7.54,16.82,16.82-7.54,16.82-16.82,16.82ZM143.13,4c-7.07,0-12.82,5.75-12.82,12.82s5.75,12.82,12.82,12.82,12.82-5.75,12.82-12.82-5.75-12.82-12.82-12.82Z"/>
+    </g>
+  </g>
+</svg>

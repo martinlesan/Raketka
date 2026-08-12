@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5rujo5n2oprn"]
+
+[ext_resource type="Texture2D" uid="uid://c2eqqjj81ifm7" path="res://Sprites/Ctverec.svg" id="1_m35sc"]
+
+[node name="Ctverec" type="Sprite2D"]
+position = Vector2(21.7687, -11.5646)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_m35sc")

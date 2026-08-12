@@ -1,0 +1,2389 @@
+[gd_scene load_steps=115 format=3 uid="uid://ewsrsyhseibv"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_77ind"]
+[ext_resource type="Texture2D" uid="uid://7vb51g33g4xc" path="res://Raketka8.svg" id="2_15rxa"]
+[ext_resource type="PackedScene" uid="uid://cj6ebidnofvug" path="res://hp_bar.tscn" id="3_315k5"]
+[ext_resource type="Texture2D" uid="uid://dix6yjhm5wcu0" path="res://Sprites/Ruka/Ruka1.svg" id="3_mmojs"]
+[ext_resource type="Texture2D" uid="uid://mujggoqdurur" path="res://Sprites/Ruka/Ruka2.svg" id="4_kho3w"]
+[ext_resource type="Texture2D" uid="uid://hxba258va5ed" path="res://Sprites/Ruka/Ruka3.svg" id="5_48f0y"]
+[ext_resource type="Texture2D" uid="uid://bsyn1ulduio3e" path="res://Sprites/Materialy/zlato.svg" id="6_cyhj8"]
+[ext_resource type="PackedScene" uid="uid://b60v25ndmx56a" path="res://machine_gun.tscn" id="6_fht8k"]
+[ext_resource type="Texture2D" uid="uid://d0pi6th1enn0v" path="res://Sprites/HUD - asteroid.svg" id="7_apd0a"]
+[ext_resource type="FontFile" uid="uid://c6bqy04m6ufe0" path="res://Fonts/Unispace Bd.otf" id="7_lr1cv"]
+[ext_resource type="PackedScene" uid="uid://1x1oar8lb5dx" path="res://rocket_launcher.tscn" id="7_swyvl"]
+[ext_resource type="Texture2D" uid="uid://cjt4sgnf8m4v7" path="res://Sprites/Materialy/zlato_normal.svg" id="7_wd6rm"]
+[ext_resource type="Script" path="res://hud.gd" id="8_5mypo"]
+[ext_resource type="PackedScene" uid="uid://8thifi1osy4" path="res://minigun.tscn" id="8_ngd83"]
+[ext_resource type="Texture2D" uid="uid://cuamivvqbaek" path="res://Sprites/kurzor_civil.svg" id="8_nxgik"]
+[ext_resource type="Texture2D" uid="uid://0yuw2wgunvh4" path="res://Sprites/Materialy/zlato_cernabiila2.svg" id="8_ryn8r"]
+[ext_resource type="AudioStream" uid="uid://du7q65bbktgjj" path="res://Zvuky/start3.wav" id="9_b6qpx"]
+[ext_resource type="Texture2D" uid="uid://bsx72lyfxokxh" path="res://Sprites/kurzor_battle.svg" id="9_shqaq"]
+[ext_resource type="Texture2D" uid="uid://x4227xnq6rjo" path="res://Sprites/Kruh.svg" id="10_p4q01"]
+[ext_resource type="AudioStream" uid="uid://ck1m64ll5fkqu" path="res://Zvuky/raketa_leti.wav" id="10_tmbd5"]
+[ext_resource type="Texture2D" uid="uid://dvmbqrqut81ky" path="res://Sprites/Trojuhelnik.svg" id="11_neosg"]
+[ext_resource type="Texture2D" uid="uid://c1kweuleepcy8" path="res://Sprites/HUD_machine_gun.svg" id="11_or6mm"]
+[ext_resource type="AudioStream" uid="uid://dgst2hqg8y75w" path="res://Zvuky/Minigun_shot.wav" id="11_sfpwr"]
+[ext_resource type="Script" path="res://inventory.gd" id="13_dxsvd"]
+[ext_resource type="Texture2D" uid="uid://ck7mpqudhh6kg" path="res://Sprites/Materialy/gold_texture.tres" id="13_hgx86"]
+[ext_resource type="Texture2D" uid="uid://dncwjhgdbvr22" path="res://Sprites/Materialy/justarock.svg" id="14_60l81"]
+[ext_resource type="Texture2D" uid="uid://bmnrpfwpx7321" path="res://Sprites/Materialy/propulsen.svg" id="15_hxjpi"]
+[ext_resource type="Texture2D" uid="uid://cvsobxamytmux" path="res://bullet_indicator.tres" id="16_dtvkr"]
+[ext_resource type="Texture2D" uid="uid://dcf33dyrpkhgd" path="res://Sprites/Materialy/iron.svg" id="16_fw4mv"]
+[ext_resource type="Texture2D" uid="uid://sod1pxy8x6pe" path="res://Sprites/Materialy/titan.svg" id="17_53m80"]
+[ext_resource type="Texture2D" uid="uid://lgsne707315e" path="res://Sprites/Materialy/explosit.svg" id="18_fm5do"]
+[ext_resource type="AudioStream" uid="uid://7sgkpsqr7fsy" path="res://Zvuky/No_ammo.wav" id="19_o2jk1"]
+[ext_resource type="Texture2D" uid="uid://d4dh28bn3epo2" path="res://Sprites/Materialy/chargem.svg" id="19_sp8wx"]
+[ext_resource type="AudioStream" uid="uid://dagvotk4egvxq" path="res://Zvuky/Reload.wav" id="20_0flc7"]
+[ext_resource type="Script" path="res://upgrades.gd" id="21_qaauj"]
+[ext_resource type="Texture2D" uid="uid://btdorot1ksiw5" path="res://Sprites/HUD_rocket.svg" id="23_ft7vj"]
+[ext_resource type="Script" path="res://ui_weapons.gd" id="25_del3f"]
+[ext_resource type="Texture2D" uid="uid://bi5ycpyy85nyo" path="res://Sprites/Zbrane/MachineGun3.svg" id="25_r0fai"]
+[ext_resource type="Texture2D" uid="uid://dng25qnpfnymq" path="res://Sprites/Zbrane/minigun_telo.svg" id="26_f22ok"]
+[ext_resource type="Texture2D" uid="uid://tse44kdeb804" path="res://Sprites/Zbrane/minigun_kruhy.svg" id="27_7joq7"]
+[ext_resource type="Texture2D" uid="uid://b6ej6mq4jqqn6" path="res://Sprites/Zbrane/minigun_hlaven.svg" id="28_sgrq6"]
+[ext_resource type="Texture2D" uid="uid://c7t5pojrsvf52" path="res://Sprites/Rocket_launcher.svg" id="31_a8dee"]
+[ext_resource type="Texture2D" uid="uid://tifcvmtqdpwh" path="res://Sprites/Trojuhelnik2.svg" id="31_bpcuv"]
+[ext_resource type="Texture2D" uid="uid://byv5214kkup63" path="res://Sprites/Raketa1.svg" id="32_fsimv"]
+[ext_resource type="Shader" path="res://blur.gdshader" id="35_lrmur"]
+[ext_resource type="Script" path="res://cost.gd" id="36_a0onq"]
+[ext_resource type="Script" path="res://dev_mode.gd" id="36_kjd1b"]
+
+[sub_resource type="Gradient" id="Gradient_wmlc2"]
+offsets = PackedFloat32Array(0, 0.713812, 1)
+colors = PackedColorArray(1, 1, 0, 1, 0.968057, 5.99228e-06, 1.34766e-06, 1, 0.980392, 0.356863, 0, 0.337255)
+
+[sub_resource type="SkeletonModification2D" id="SkeletonModification2D_lfme2"]
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_0wg86"]
+modification_count = 1
+modifications/0 = SubResource("SkeletonModification2D_lfme2")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_p6ys2"]
+diffuse_texture = ExtResource("6_cyhj8")
+normal_texture = ExtResource("7_wd6rm")
+specular_texture = ExtResource("8_ryn8r")
+
+[sub_resource type="Animation" id="Animation_cuo5i"]
+resource_name = "Extend"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/Kost1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [2.72271, 0.872665]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/Kost1/Kost2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-3.49066, -1.48353]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/Kost1/Kost2/Leva:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.785398, 0.436332]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton2D/Kost1/Kost2/Prava:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.785398, -0.436332]
+}
+
+[sub_resource type="Animation" id="Animation_oe7wd"]
+resource_name = "Mining"
+length = 2.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/Kost1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 2, 2.4, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.872665, 0.0, 0.0, 1.70175, 1.70175, 0.872665]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/Kost1/Kost2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 2, 2.4, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.48353, 0.0, 0.0, -2.63908, -2.63908, -1.48353]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/Kost1/Kost2/Leva:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.436332, 0.0, 0.436332]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton2D/Kost1/Kost2/Prava:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.436332, 0.0, -0.436332]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton2D/Kost1/Kost2/Sprite2DMineral:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.6, 2.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_jt8b8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/Kost1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.72271]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/Kost1/Kost2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-3.49066]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/Kost1/Kost2/Leva:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.785398]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton2D/Kost1/Kost2/Prava:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.785398]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton2D/Kost1/Kost2/Sprite2DMineral:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ntap"]
+_data = {
+"Extend": SubResource("Animation_cuo5i"),
+"Mining": SubResource("Animation_oe7wd"),
+"RESET": SubResource("Animation_jt8b8")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nq4td"]
+radius = 6000.0
+
+[sub_resource type="Animation" id="Animation_ypamx"]
+resource_name = "AudioFade"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioPlayer/Audio_start:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-10.0, -40.0, -80.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioPlayer/Audio_leti:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-6.0, -80.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioPlayer/Audio_start:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(2.9),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioPlayer/Audio_leti:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.9),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_na4yw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioPlayer/Audio_start:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioPlayer/Audio_leti:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioPlayer/Audio_start:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioPlayer/Audio_leti:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7xd2g"]
+_data = {
+"AudioFade": SubResource("Animation_ypamx"),
+"RESET": SubResource("Animation_na4yw")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6hol5"]
+shader = ExtResource("35_lrmur")
+shader_parameter/blur_amount = 1.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gjp2i"]
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.432281, 0.432281, 0.432281, 1)
+
+[sub_resource type="Theme" id="Theme_u2u0k"]
+Button/font_sizes/font_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7wesy"]
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l4emb"]
+
+[sub_resource type="Animation" id="Animation_h6jnu"]
+resource_name = "Fadeout"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/MachineGun/Line_ammo:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/MachineGun/ammo2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D/MachineGun/ammo3:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node2D/MachineGun/ammo:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Node2D/MachineGun/damage3:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Node2D/MachineGun/damage2:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Node2D/MachineGun/damage:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Node2D/MachineGun/Line_damage:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_v87i7"]
+resource_name = "MachineGun"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/MachineGun/Line_ammo:width_curve:point_0/position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 1), Vector2(0.95, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/MachineGun/Line_ammo:width_curve:point_1/position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.366667, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.0530523, 0), Vector2(0.968, 0), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D/MachineGun/Line_ammo:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node2D/MachineGun/Line_ammo:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Node2D/MachineGun/Line_ammo:points")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedVector2Array(-2141.03, -1692.31, -2185.77, -1723.43, -2215.37, -1744.03, -2243.32, -1763.47, -2273.42, -1784.41, -2304.02, -1805.7, -2337.56, -1829.02, -2366.28, -1849, -2400.31, -1872.68, -2426.09, -1890.62, -2454.54, -1910.4, -2485.03, -1931.61, -2515.63, -1952.9, -2552.2, -1978.35, -2583.33, -2000, -2618.96, -2000, -2652.95, -2000, -2696.39, -2000, -2756.83, -2000, -2809.71, -2000, -2868.26, -2000, -2917.36, -2000, -2974.02, -2000, -3028.79, -2000, -3072.23, -2000, -3115.39, -2000)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Node2D/MachineGun/ammo2:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Node2D/MachineGun/ammo3:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Node2D/MachineGun/ammo:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Node2D/MachineGun/damage3:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Node2D/MachineGun/damage2:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Node2D/MachineGun/damage:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Node2D/MachineGun/Line_damage:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_efmck"]
+_data = {
+"Fadeout": SubResource("Animation_h6jnu"),
+"MachineGun": SubResource("Animation_v87i7")
+}
+
+[sub_resource type="Curve" id="Curve_78uvc"]
+_data = [Vector2(0.95, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_ebju3"]
+colors = PackedColorArray(0.384314, 0.74902, 0.705882, 1, 0.384314, 0.74902, 0.705882, 1)
+
+[sub_resource type="Gradient" id="Gradient_ul3bs"]
+offsets = PackedFloat32Array(0, 0.142857, 0.539171, 0.834101, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qqwbo"]
+gradient = SubResource("Gradient_ul3bs")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qpdbj"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.384314, 0.74902, 0.705882, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4scdb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8jrx7"]
+
+[sub_resource type="Gradient" id="Gradient_a5guu"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.384314, 0.74902, 0.705882, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x1fef"]
+gradient = SubResource("Gradient_a5guu")
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qrofo"]
+gradient = SubResource("Gradient_a5guu")
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qsu2a"]
+gradient = SubResource("Gradient_a5guu")
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g55ps"]
+gradient = SubResource("Gradient_a5guu")
+
+[sub_resource type="LabelSettings" id="LabelSettings_go7i6"]
+font = ExtResource("7_lr1cv")
+font_size = 50
+font_color = Color(0.384314, 0.74902, 0.705882, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0opw5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h8nnu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_65hjd"]
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.43, 0.43, 0.43, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3jsbn"]
+font = ExtResource("7_lr1cv")
+font_color = Color(0.384314, 0.74902, 0.705882, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b0kpq"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2cfg2"]
+bg_color = Color(0.384314, 0.74902, 0.705882, 1)
+
+[sub_resource type="Gradient" id="Gradient_a8b06"]
+offsets = PackedFloat32Array(0, 0.656627, 0.680723)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2b4lm"]
+gradient = SubResource("Gradient_a8b06")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_adf5p"]
+resource_name = "Kurzor_battle"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [0.0, 9.42478]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.233333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("8_nxgik"), ExtResource("8_nxgik"), ExtResource("9_shqaq")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.233333, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.4, 0.4), Vector2(0.01, 0.01), Vector2(0.4, 0.4)]
+}
+
+[sub_resource type="Animation" id="Animation_bovff"]
+resource_name = "No_ammo"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.610865, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioStreamPlayer:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_17g1f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("8_nxgik")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.4, 0.4)]
+}
+
+[sub_resource type="Animation" id="Animation_paueu"]
+resource_name = "Reloading"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2.92817, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.4, 0.4), Vector2(0.3, 0.3), Vector2(0.4, 0.4)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_5xb2j"]
+resource_name = "Shoot"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.35, 0.35), Vector2(0.4, 0.4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jd5fm"]
+_data = {
+"Kurzor_battle": SubResource("Animation_adf5p"),
+"No_ammo": SubResource("Animation_bovff"),
+"RESET": SubResource("Animation_17g1f"),
+"Reloading": SubResource("Animation_paueu"),
+"Shoot": SubResource("Animation_5xb2j")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_i0dq8"]
+font_size = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0scnj"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yq1om"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v5hrr"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wiqa"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2gdy"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bmubw"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j6xdk"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="Theme" id="Theme_sfwvj"]
+ItemList/colors/font_color = Color(0.65098, 0.65098, 0.65098, 0)
+ItemList/colors/font_hovered_color = Color(0.94902, 0.94902, 0.94902, 0)
+ItemList/colors/font_outline_color = Color(0, 0, 0, 0)
+ItemList/colors/font_selected_color = Color(1, 1, 1, 0)
+ItemList/constants/v_separation = 4
+ItemList/styles/cursor = SubResource("StyleBoxFlat_0scnj")
+ItemList/styles/cursor_unfocused = SubResource("StyleBoxFlat_yq1om")
+ItemList/styles/focus = SubResource("StyleBoxFlat_v5hrr")
+ItemList/styles/hovered = SubResource("StyleBoxFlat_0wiqa")
+ItemList/styles/panel = SubResource("StyleBoxFlat_r2gdy")
+ItemList/styles/selected = SubResource("StyleBoxFlat_bmubw")
+ItemList/styles/selected_focus = SubResource("StyleBoxFlat_j6xdk")
+
+[sub_resource type="LabelSettings" id="LabelSettings_vjie6"]
+resource_local_to_scene = true
+font = ExtResource("7_lr1cv")
+font_size = 35
+font_color = Color(1, 0.316667, 0, 1)
+
+[sub_resource type="Animation" id="Animation_svs15"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ammo2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ammo:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ammo_count:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ammo_count_visual:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ealgy"]
+resource_name = "TurnOff"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.49012e-08, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ammo2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.49012e-08, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ammo:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.49012e-08, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ammo_count:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ammo_count_visual:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tsw7n"]
+resource_name = "TurnOn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.666667, 0.7, 0.733333, 0.766667, 0.8, 0.833333, 0.866667, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ammo2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.666667, 0.7, 0.733333, 0.766667, 0.8, 0.833333, 0.866667, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ammo:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.666667, 0.7, 0.733333, 0.766667, 0.8, 0.833333, 0.866667, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ammo_count:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.666667, 0.7, 0.733333, 0.766667, 0.8, 0.833333, 0.866667, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ammo_count_visual:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.666667, 0.7, 0.733333, 0.766667, 0.8, 0.833333, 0.866667, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1701v"]
+_data = {
+"RESET": SubResource("Animation_svs15"),
+"TurnOff": SubResource("Animation_ealgy"),
+"TurnOn": SubResource("Animation_tsw7n")
+}
+
+[sub_resource type="Animation" id="Animation_3droa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_e0gbu"]
+resource_name = "TurnOff"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fxpk8"]
+resource_name = "TurnOn"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w8xv3"]
+_data = {
+"RESET": SubResource("Animation_3droa"),
+"TurnOff": SubResource("Animation_e0gbu"),
+"TurnOn": SubResource("Animation_fxpk8")
+}
+
+[sub_resource type="Gradient" id="Gradient_41j10"]
+offsets = PackedFloat32Array(0, 0.71988)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kbgxn"]
+gradient = SubResource("Gradient_41j10")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Player" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+collision_mask = 10
+script = ExtResource("1_77ind")
+acceleration = 400.0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Player"]
+visible = false
+polygon = PackedVector2Array(74, 0, -29, -59, -43, -59, -43, -29, -43, 58, -30, 58)
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+position = Vector2(16.995, 0)
+scale = Vector2(0.045, 0.045)
+texture = ExtResource("2_15rxa")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Player"]
+position = Vector2(-46, -1)
+emitting = false
+amount = 200
+lifetime = 0.5
+lifetime_randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 7.45
+direction = Vector2(-1, 0)
+spread = 19.29
+gravity = Vector2(0, 0)
+initial_velocity_min = 193.28
+initial_velocity_max = 285.72
+scale_amount_min = 4.0
+scale_amount_max = 6.0
+color = Color(1, 0.882353, 0, 1)
+color_ramp = SubResource("Gradient_wmlc2")
+
+[node name="Skeleton2D" type="Skeleton2D" parent="Player"]
+z_index = -1
+position = Vector2(37, 20)
+scale = Vector2(1.375, 1.375)
+modification_stack = SubResource("SkeletonModificationStack2D_0wg86")
+
+[node name="Kost1" type="Bone2D" parent="Player/Skeleton2D"]
+rotation = 2.72271
+scale = Vector2(0.999863, 0.999863)
+rest = Transform2D(0.999982, 0, 0, 0.999982, 0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/Skeleton2D/Kost1"]
+position = Vector2(1, 0)
+scale = Vector2(0.0625, 0.0625)
+texture = ExtResource("3_mmojs")
+offset = Vector2(388, 0)
+
+[node name="Kost2" type="Bone2D" parent="Player/Skeleton2D/Kost1"]
+position = Vector2(44.785, 0)
+rotation = -3.49066
+scale = Vector2(0.999863, 0.999863)
+rest = Transform2D(0.999989, 0, 0, 0.999989, 44.785, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/Skeleton2D/Kost1/Kost2"]
+position = Vector2(0.31, 0)
+scale = Vector2(0.063, 0.063)
+texture = ExtResource("4_kho3w")
+offset = Vector2(415, 0)
+
+[node name="Leva" type="Bone2D" parent="Player/Skeleton2D/Kost1/Kost2"]
+position = Vector2(53, -12.7273)
+rotation = 0.785398
+scale = Vector2(0.999849, 0.999849)
+rest = Transform2D(0.999997, 6.50184e-09, -6.50184e-09, 0.999997, 53, -12.7273)
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/Skeleton2D/Kost1/Kost2/Leva"]
+scale = Vector2(0.063, 0.063)
+texture = ExtResource("5_48f0y")
+offset = Vector2(103, 0)
+
+[node name="Prava" type="Bone2D" parent="Player/Skeleton2D/Kost1/Kost2"]
+position = Vector2(53, 12.7273)
+rotation = -0.785398
+scale = Vector2(0.999849, 0.999849)
+rest = Transform2D(0.999982, -6.50174e-09, 6.50174e-09, 0.999982, 53, 12.7273)
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/Skeleton2D/Kost1/Kost2/Prava"]
+scale = Vector2(0.063, 0.063)
+texture = ExtResource("5_48f0y")
+offset = Vector2(103, 0)
+
+[node name="Sprite2DMineral" type="Sprite2D" parent="Player/Skeleton2D/Kost1/Kost2"]
+visible = false
+position = Vector2(75.4121, -0.627672)
+scale = Vector2(0.333309, 0.331011)
+texture = SubResource("CanvasTexture_p6ys2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+libraries = {
+"": SubResource("AnimationLibrary_4ntap")
+}
+speed_scale = 5.0
+
+[node name="Radar" type="Area2D" parent="Player"]
+collision_layer = 0
+collision_mask = 10
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="Player/Radar"]
+visible = false
+shape = SubResource("CircleShape2D_nq4td")
+
+[node name="AudioPlayer" type="AnimationPlayer" parent="Player"]
+libraries = {
+"": SubResource("AnimationLibrary_7xd2g")
+}
+
+[node name="Audio_start" type="AudioStreamPlayer" parent="Player/AudioPlayer"]
+stream = ExtResource("9_b6qpx")
+max_polyphony = 2
+
+[node name="Audio_leti" type="AudioStreamPlayer" parent="Player/AudioPlayer"]
+stream = ExtResource("10_tmbd5")
+
+[node name="random" type="AudioStreamPlayer" parent="Player/AudioPlayer"]
+stream = ExtResource("11_sfpwr")
+
+[node name="MachineGun" parent="Player" instance=ExtResource("6_fht8k")]
+
+[node name="RocketLauncher" parent="Player" instance=ExtResource("7_swyvl")]
+
+[node name="Minigun" parent="Player" instance=ExtResource("8_ngd83")]
+
+[node name="HUD" type="CanvasLayer" parent="Player"]
+layer = 2
+script = ExtResource("8_5mypo")
+
+[node name="Inventory" type="Control" parent="Player/HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("13_dxsvd")
+
+[node name="Blur" type="ColorRect" parent="Player/HUD/Inventory"]
+z_index = 1
+material = SubResource("ShaderMaterial_6hol5")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Player/HUD/Inventory"]
+clip_children = 2
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 62.0
+offset_top = 35.0
+offset_right = -62.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.300363, 0.300363, 0.300363, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Player/HUD/Inventory/ColorRect"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 1021.0
+offset_bottom = 570.0
+theme_override_constants/separation = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Player/HUD/Inventory/ColorRect/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ButtonInv" type="Button" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "Inventory"
+
+[node name="ButtonWpn" type="Button" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "Weapons"
+
+[node name="ButtonUpg" type="Button" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "Upgrades"
+
+[node name="VSeparator" type="VSeparator" parent="Player/HUD/Inventory/ColorRect/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+theme_override_styles/separator = SubResource("StyleBoxFlat_gjp2i")
+
+[node name="Inventory" type="VBoxContainer" parent="Player/HUD/Inventory/ColorRect/HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="TextureRect" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("14_60l81")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory/TextureRect"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -21.0
+offset_right = 99.0
+offset_bottom = 21.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="TextureRect2" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("15_hxjpi")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory/TextureRect2"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -21.0
+offset_right = 99.0
+offset_bottom = 21.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="TextureRect3" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("16_fw4mv")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory/TextureRect3"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -21.0
+offset_right = 99.0
+offset_bottom = 21.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="TextureRect4" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("17_53m80")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory/TextureRect4"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -21.0
+offset_right = 99.0
+offset_bottom = 21.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="TextureRect5" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("13_hgx86")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory/TextureRect5"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -21.0
+offset_right = 99.0
+offset_bottom = 21.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="TextureRect6" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("18_fm5do")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory/TextureRect6"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -21.0
+offset_right = 99.0
+offset_bottom = 21.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="TextureRect7" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("19_sp8wx")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Inventory/TextureRect7"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -21.0
+offset_right = 99.0
+offset_bottom = 21.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="Upgrades" type="HBoxContainer" parent="Player/HUD/Inventory/ColorRect/HBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 20
+script = ExtResource("21_qaauj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer"]
+layout_mode = 2
+text = "Speed:"
+
+[node name="Label2" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer"]
+layout_mode = 2
+text = "Acceleration:"
+
+[node name="Label3" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer"]
+layout_mode = 2
+text = "HP:"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades"]
+layout_mode = 2
+
+[node name="Label1" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer2"]
+layout_mode = 2
+text = "0"
+
+[node name="Label2" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer2"]
+layout_mode = 2
+text = "0"
+
+[node name="Label3" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer2"]
+layout_mode = 2
+text = "0"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer3"]
+layout_mode = 2
+theme = SubResource("Theme_u2u0k")
+theme_override_styles/focus = SubResource("StyleBoxFlat_7wesy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7wesy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7wesy")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7wesy")
+text = " + "
+
+[node name="Button2" type="Button" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer3"]
+layout_mode = 2
+theme = SubResource("Theme_u2u0k")
+theme_override_styles/focus = SubResource("StyleBoxFlat_7wesy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7wesy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7wesy")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7wesy")
+text = " + "
+
+[node name="Button3" type="Button" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer3"]
+layout_mode = 2
+theme = SubResource("Theme_u2u0k")
+theme_override_styles/focus = SubResource("StyleBoxFlat_7wesy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7wesy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7wesy")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7wesy")
+text = " + "
+
+[node name="Free" type="Control" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades"]
+layout_mode = 2
+
+[node name="Cost" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/Free"]
+layout_mode = 2
+offset_left = -210.0
+offset_top = 517.0
+offset_right = -56.0
+offset_bottom = 540.0
+size_flags_horizontal = 0
+size_flags_vertical = 10
+text = "Cost: aaaaaaaaa"
+
+[node name="Weapons" type="PanelContainer" parent="Player/HUD/Inventory/ColorRect/HBoxContainer"]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_l4emb")
+script = ExtResource("25_del3f")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons"]
+libraries = {
+"": SubResource("AnimationLibrary_efmck")
+}
+
+[node name="Node2D" type="Node2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons"]
+
+[node name="MachineGun" type="Sprite2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D"]
+position = Vector2(373, 260)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("25_r0fai")
+
+[node name="Line_ammo" type="Line2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun"]
+position = Vector2(422.5, 487.5)
+scale = Vector2(0.39, 0.39)
+points = PackedVector2Array(-2141.03, -1692.31, -2185.77, -1723.43, -2215.37, -1744.03, -2243.32, -1763.47, -2273.42, -1784.41, -2304.02, -1805.7, -2337.56, -1829.02, -2366.28, -1849, -2400.31, -1872.68, -2426.09, -1890.62, -2454.54, -1910.4, -2485.03, -1931.61, -2515.63, -1952.9, -2552.2, -1978.35, -2583.33, -2000, -2618.96, -2000, -2652.95, -2000, -2696.39, -2000, -2756.83, -2000, -2809.71, -2000, -2868.26, -2000, -2917.36, -2000, -2974.02, -2000, -3028.79, -2000, -3072.23, -2000, -3115.39, -2000)
+width = 40.0
+width_curve = SubResource("Curve_78uvc")
+default_color = Color(0.384314, 0.74902, 0.705882, 1)
+gradient = SubResource("Gradient_ebju3")
+texture = SubResource("GradientTexture2D_qqwbo")
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 1
+end_cap_mode = 1
+
+[node name="ammo2" type="Panel" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun"]
+offset_left = -970.0
+offset_top = -320.0
+offset_right = -800.0
+offset_bottom = -267.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qpdbj")
+
+[node name="ammo3" type="ItemList" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun"]
+offset_left = -968.0
+offset_top = -270.0
+offset_right = -922.0
+offset_bottom = -106.0
+rotation = -1.5708
+theme_override_colors/guide_color = Color(0, 0, 0, 0)
+theme_override_constants/icon_margin = -1
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4scdb")
+theme_override_styles/selected_focus = SubResource("StyleBoxEmpty_8jrx7")
+allow_search = false
+item_count = 4
+fixed_icon_size = Vector2i(35, 35)
+item_0/icon = SubResource("GradientTexture2D_x1fef")
+item_0/disabled = true
+item_1/icon = SubResource("GradientTexture2D_qrofo")
+item_1/disabled = true
+item_2/icon = SubResource("GradientTexture2D_qsu2a")
+item_2/disabled = true
+item_3/icon = SubResource("GradientTexture2D_g55ps")
+item_3/disabled = true
+
+[node name="ammo" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun"]
+offset_left = -965.0
+offset_top = -387.5
+offset_right = -843.0
+offset_bottom = -326.5
+text = "ammo
+"
+label_settings = SubResource("LabelSettings_go7i6")
+
+[node name="damage2" type="Panel" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 493.1
+offset_top = -110.4
+offset_right = 663.1
+offset_bottom = -57.4
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qpdbj")
+
+[node name="damage3" type="ItemList" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun"]
+offset_left = 495.6
+offset_top = 250.1
+offset_right = 541.6
+offset_bottom = 414.1
+rotation = -1.5708
+theme_override_colors/guide_color = Color(0, 0, 0, 0)
+theme_override_constants/icon_margin = -1
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4scdb")
+theme_override_styles/selected_focus = SubResource("StyleBoxEmpty_8jrx7")
+allow_search = false
+item_count = 4
+fixed_icon_size = Vector2i(35, 35)
+item_0/icon = SubResource("GradientTexture2D_x1fef")
+item_0/disabled = true
+item_1/icon = SubResource("GradientTexture2D_qrofo")
+item_1/disabled = true
+item_2/icon = SubResource("GradientTexture2D_qsu2a")
+item_2/disabled = true
+item_3/icon = SubResource("GradientTexture2D_g55ps")
+item_3/disabled = true
+
+[node name="damage" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun"]
+offset_left = 492.5
+offset_top = 135.0
+offset_right = 675.5
+offset_bottom = 196.0
+text = "damage"
+label_settings = SubResource("LabelSettings_go7i6")
+
+[node name="Line_damage" type="Line2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun"]
+position = Vector2(1358.1, 1008.1)
+scale = Vector2(0.39, 0.39)
+points = PackedVector2Array(-2955.13, -2307.69, -2930.12, -2287, -2904.28, -2265.61, -2879.22, -2244.87, -2852.76, -2222.98, -2825.33, -2200.27, -2799.28, -2178.72, -2773.03, -2156.99, -2747.56, -2135.91, -2720.33, -2113.38, -2702.42, -2098.56, -2682.93, -2082.43, -2663.31, -2066.19, -2642.76, -2049.18, -2624.44, -2034.02, -2607.2, -2019.75, -2583.33, -2000, -2555.68, -2000, -2527.64, -2000, -2499.59, -2000, -2472.89, -2000, -2447.51, -2000, -2420.8, -2000, -2392.76, -2000, -2367.38, -2000, -2344.68, -2000, -2319.31, -2000, -2289.93, -2000, -2267.22, -2000, -2237.18, -2000)
+width = 40.0
+width_curve = SubResource("Curve_78uvc")
+default_color = Color(0.384314, 0.74902, 0.705882, 1)
+gradient = SubResource("Gradient_ebju3")
+texture = SubResource("GradientTexture2D_qqwbo")
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 1
+end_cap_mode = 1
+
+[node name="rateoffire2" type="Panel" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -810.0
+offset_top = -6.0
+offset_right = -640.0
+offset_bottom = 47.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qpdbj")
+
+[node name="rateoffire3" type="ItemList" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun"]
+offset_left = -807.5
+offset_top = 354.5
+offset_right = -761.5
+offset_bottom = 518.5
+rotation = -1.5708
+theme_override_colors/guide_color = Color(0, 0, 0, 0)
+theme_override_constants/icon_margin = -1
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4scdb")
+theme_override_styles/selected_focus = SubResource("StyleBoxEmpty_8jrx7")
+allow_search = false
+item_count = 4
+fixed_icon_size = Vector2i(35, 35)
+item_0/icon = SubResource("GradientTexture2D_x1fef")
+item_0/disabled = true
+item_1/icon = SubResource("GradientTexture2D_qrofo")
+item_1/disabled = true
+item_2/icon = SubResource("GradientTexture2D_qsu2a")
+item_2/disabled = true
+item_3/icon = SubResource("GradientTexture2D_g55ps")
+item_3/disabled = true
+
+[node name="rateoffire" type="Label" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun"]
+offset_left = -812.5
+offset_top = 240.0
+offset_right = -445.5
+offset_bottom = 301.0
+text = "rate of fire"
+label_settings = SubResource("LabelSettings_go7i6")
+
+[node name="Line_rateoffire" type="Line2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun"]
+position = Vector2(875, 1112.5)
+scale = Vector2(0.39, 0.39)
+points = PackedVector2Array(-2852.56, -2403.85, -3287.42, -2000, -3871.79, -2000)
+width = 40.0
+width_curve = SubResource("Curve_78uvc")
+default_color = Color(0.384314, 0.74902, 0.705882, 1)
+gradient = SubResource("Gradient_ebju3")
+texture = SubResource("GradientTexture2D_qqwbo")
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 1
+end_cap_mode = 1
+
+[node name="Minigun" type="Sprite2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D"]
+position = Vector2(174, 630)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("26_f22ok")
+offset = Vector2(300, 0)
+
+[node name="Kruhy" type="Sprite2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/Minigun"]
+position = Vector2(300, 0)
+texture = ExtResource("27_7joq7")
+offset = Vector2(724, 0)
+
+[node name="Hlaven6" type="Sprite2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/Minigun/Kruhy"]
+show_behind_parent = true
+position = Vector2(740, 60)
+texture = ExtResource("28_sgrq6")
+
+[node name="Hlaven5" type="Sprite2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/Minigun/Kruhy"]
+show_behind_parent = true
+position = Vector2(740, 0)
+texture = ExtResource("28_sgrq6")
+
+[node name="Hlaven4" type="Sprite2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/Minigun/Kruhy"]
+show_behind_parent = true
+position = Vector2(740, -40)
+texture = ExtResource("28_sgrq6")
+
+[node name="Hlaven3" type="Sprite2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/Minigun/Kruhy"]
+show_behind_parent = true
+position = Vector2(740, -60)
+texture = ExtResource("28_sgrq6")
+
+[node name="Hlaven2" type="Sprite2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/Minigun/Kruhy"]
+show_behind_parent = true
+position = Vector2(740, 0)
+texture = ExtResource("28_sgrq6")
+
+[node name="Hlaven1" type="Sprite2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/Minigun/Kruhy"]
+show_behind_parent = true
+position = Vector2(740, 40)
+texture = ExtResource("28_sgrq6")
+
+[node name="RocketLauncher" type="Sprite2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D"]
+position = Vector2(308, 1000)
+scale = Vector2(0.275, 0.275)
+texture = ExtResource("31_a8dee")
+
+[node name="Hlavni" type="Sprite2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/RocketLauncher"]
+show_behind_parent = true
+position = Vector2(134.545, -109.091)
+texture = ExtResource("32_fsimv")
+
+[node name="Hlavni2" type="Sprite2D" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/RocketLauncher"]
+show_behind_parent = true
+position = Vector2(130.909, 109.091)
+texture = ExtResource("32_fsimv")
+
+[node name="ButtonUp" type="Button" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0opw5")
+icon = ExtResource("11_neosg")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ButtonDown" type="Button" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/focus = SubResource("StyleBoxEmpty_h8nnu")
+icon = ExtResource("31_bpcuv")
+icon_alignment = 1
+expand_icon = true
+
+[node name="VSeparator2" type="VSeparator" parent="Player/HUD/Inventory/ColorRect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 130
+theme_override_styles/separator = SubResource("StyleBoxFlat_65hjd")
+
+[node name="Cost" type="VBoxContainer" parent="Player/HUD/Inventory/ColorRect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/separation = 10
+script = ExtResource("36_a0onq")
+
+[node name="justarock" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("14_60l81")
+expand_mode = 5
+
+[node name="Label" type="RichTextLabel" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost/justarock"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -14.0
+offset_right = -80.0
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "28/999"
+text_direction = 2
+
+[node name="propulsen" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("15_hxjpi")
+expand_mode = 5
+
+[node name="Label" type="RichTextLabel" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost/propulsen"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -14.0
+offset_right = -80.0
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "28/999"
+text_direction = 2
+
+[node name="iron" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("16_fw4mv")
+expand_mode = 5
+
+[node name="Label" type="RichTextLabel" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost/iron"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -14.0
+offset_right = -80.0
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "28/999"
+text_direction = 2
+
+[node name="titan" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("17_53m80")
+expand_mode = 5
+
+[node name="Label" type="RichTextLabel" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost/titan"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -14.0
+offset_right = -80.0
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "28/999"
+text_direction = 2
+
+[node name="gold" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("13_hgx86")
+expand_mode = 5
+
+[node name="Label" type="RichTextLabel" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost/gold"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -14.0
+offset_right = -80.0
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "28/999"
+text_direction = 2
+
+[node name="explosit" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("18_fm5do")
+expand_mode = 5
+
+[node name="Label" type="RichTextLabel" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost/explosit"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -14.0
+offset_right = -80.0
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "28/999"
+text_direction = 2
+
+[node name="chargem" type="TextureRect" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = ExtResource("19_sp8wx")
+expand_mode = 5
+
+[node name="Label" type="RichTextLabel" parent="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost/chargem"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -14.0
+offset_right = -80.0
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "28/999"
+text_direction = 2
+
+[node name="speed" type="Label" parent="Player/HUD"]
+offset_left = 11.0
+offset_top = 472.0
+offset_right = 60.0
+offset_bottom = 495.0
+text = "speed
+"
+label_settings = SubResource("LabelSettings_3jsbn")
+
+[node name="speed2" type="Panel" parent="Player/HUD"]
+offset_left = 16.0
+offset_top = 495.0
+offset_right = 56.0
+offset_bottom = 634.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qpdbj")
+
+[node name="speed3" type="ProgressBar" parent="Player/HUD"]
+offset_left = 16.0
+offset_top = 495.0
+offset_right = 56.0
+offset_bottom = 634.0
+theme_override_styles/background = SubResource("StyleBoxFlat_b0kpq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_2cfg2")
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="fuel" type="Label" parent="Player/HUD"]
+offset_left = 75.0
+offset_top = 472.0
+offset_right = 124.0
+offset_bottom = 495.0
+text = "fuel
+"
+label_settings = SubResource("LabelSettings_3jsbn")
+
+[node name="fuel2" type="Panel" parent="Player/HUD"]
+offset_left = 74.0
+offset_top = 495.0
+offset_right = 114.0
+offset_bottom = 634.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qpdbj")
+
+[node name="fuel3" type="ProgressBar" parent="Player/HUD"]
+offset_left = 74.0
+offset_top = 495.0
+offset_right = 114.0
+offset_bottom = 634.0
+theme_override_styles/background = SubResource("StyleBoxFlat_b0kpq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_2cfg2")
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="battery" type="Label" parent="Player/HUD"]
+offset_left = 122.0
+offset_top = 472.0
+offset_right = 191.0
+offset_bottom = 495.0
+text = "battery"
+label_settings = SubResource("LabelSettings_3jsbn")
+
+[node name="battery2" type="Panel" parent="Player/HUD"]
+offset_left = 133.0
+offset_top = 495.0
+offset_right = 173.0
+offset_bottom = 634.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qpdbj")
+
+[node name="battery3" type="ProgressBar" parent="Player/HUD"]
+offset_left = 133.0
+offset_top = 495.0
+offset_right = 173.0
+offset_bottom = 634.0
+theme_override_styles/background = SubResource("StyleBoxFlat_b0kpq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_2cfg2")
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="HUD_asteroid" type="Sprite2D" parent="Player/HUD"]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_apd0a")
+
+[node name="Minimap" type="Control" parent="Player/HUD"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1046.0
+offset_top = 96.0
+offset_right = 1086.0
+offset_bottom = 136.0
+scale = Vector2(2, 2)
+
+[node name="Kruh" type="Sprite2D" parent="Player/HUD/Minimap"]
+scale = Vector2(0.194503, 0.194503)
+texture = ExtResource("10_p4q01")
+
+[node name="Trojuhelnik" type="Sprite2D" parent="Player/HUD/Minimap"]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("11_neosg")
+offset = Vector2(0, -10.2826)
+
+[node name="Maska" type="Sprite2D" parent="Player/HUD/Minimap"]
+clip_children = 1
+scale = Vector2(1.47, 1.47)
+texture = SubResource("GradientTexture2D_2b4lm")
+
+[node name="Pohyblive" type="CanvasLayer" parent="Player/HUD"]
+follow_viewport_enabled = true
+
+[node name="HUD_asteroid2" type="Sprite2D" parent="Player/HUD/Pohyblive"]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_apd0a")
+
+[node name="Kurzor" type="Sprite2D" parent="Player/HUD/Pohyblive"]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_nxgik")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player/HUD/Pohyblive/Kurzor"]
+libraries = {
+"": SubResource("AnimationLibrary_jd5fm")
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Player/HUD/Pohyblive/Kurzor"]
+stream = ExtResource("19_o2jk1")
+volume_db = 10.0
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="Player/HUD/Pohyblive/Kurzor"]
+stream = ExtResource("20_0flc7")
+volume_db = 5.0
+
+[node name="Label" type="Label" parent="Player/HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = 40.0
+offset_right = -1060.0
+offset_bottom = -539.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Ver"
+label_settings = SubResource("LabelSettings_i0dq8")
+
+[node name="Timer" type="Timer" parent="Player/HUD"]
+wait_time = 0.25
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/HUD"]
+position = Vector2(1055.25, 539.121)
+scale = Vector2(0.21221, 0.21221)
+texture = ExtResource("11_or6mm")
+
+[node name="ammo" type="Label" parent="Player/HUD"]
+offset_left = 1093.0
+offset_top = 472.0
+offset_right = 1142.0
+offset_bottom = 495.0
+text = "ammo
+"
+label_settings = SubResource("LabelSettings_3jsbn")
+
+[node name="ammo2" type="Panel" parent="Player/HUD"]
+offset_left = 1092.0
+offset_top = 495.0
+offset_right = 1132.0
+offset_bottom = 634.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qpdbj")
+
+[node name="ammo_count_visual" type="ItemList" parent="Player/HUD"]
+offset_left = 1129.0
+offset_top = 631.0
+offset_right = 1163.0
+offset_bottom = 764.0
+rotation = 3.14159
+mouse_filter = 2
+theme = SubResource("Theme_sfwvj")
+theme_override_colors/guide_color = Color(0, 0, 0, 0)
+allow_search = false
+item_count = 10
+item_0/icon = ExtResource("16_dtvkr")
+item_0/selectable = false
+item_1/icon = ExtResource("16_dtvkr")
+item_1/selectable = false
+item_2/icon = ExtResource("16_dtvkr")
+item_2/selectable = false
+item_3/icon = ExtResource("16_dtvkr")
+item_3/selectable = false
+item_4/icon = ExtResource("16_dtvkr")
+item_4/selectable = false
+item_5/icon = ExtResource("16_dtvkr")
+item_5/selectable = false
+item_6/icon = ExtResource("16_dtvkr")
+item_6/selectable = false
+item_7/icon = ExtResource("16_dtvkr")
+item_7/selectable = false
+item_8/icon = ExtResource("16_dtvkr")
+item_8/selectable = false
+item_9/icon = ExtResource("16_dtvkr")
+item_9/selectable = false
+
+[node name="ammo_count" type="Label" parent="Player/HUD"]
+offset_left = 1003.0
+offset_top = 603.0
+offset_right = 1081.0
+offset_bottom = 646.0
+text = "50"
+label_settings = SubResource("LabelSettings_vjie6")
+horizontal_alignment = 2
+
+[node name="cojsemvytezil" type="Label" parent="Player/HUD"]
+offset_left = 20.0
+offset_top = 123.0
+offset_right = 60.0
+offset_bottom = 146.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player/HUD"]
+libraries = {
+"": SubResource("AnimationLibrary_1701v")
+}
+
+[node name="Rockets" type="Node2D" parent="Player/HUD"]
+
+[node name="Rocket1" type="Sprite2D" parent="Player/HUD/Rockets"]
+position = Vector2(957, 612)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("23_ft7vj")
+
+[node name="Rocket2" type="Sprite2D" parent="Player/HUD/Rockets"]
+position = Vector2(997, 612)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("23_ft7vj")
+
+[node name="Rocket3" type="Sprite2D" parent="Player/HUD/Rockets"]
+position = Vector2(917, 612)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("23_ft7vj")
+
+[node name="Rocket4" type="Sprite2D" parent="Player/HUD/Rockets"]
+position = Vector2(877, 612)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("23_ft7vj")
+
+[node name="Rocket_selector" type="Sprite2D" parent="Player/HUD/Rockets"]
+position = Vector2(957, 570)
+rotation = -3.14159
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("11_neosg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player/HUD/Rockets"]
+libraries = {
+"": SubResource("AnimationLibrary_w8xv3")
+}
+
+[node name="zkouska" type="Label" parent="Player/HUD"]
+offset_left = 148.0
+offset_top = 13.0
+offset_right = 188.0
+offset_bottom = 36.0
+
+[node name="PointLight2D" type="PointLight2D" parent="Player"]
+visible = false
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_kbgxn")
+texture_scale = 9.29
+
+[node name="DevMode" type="Node" parent="Player"]
+script = ExtResource("36_kjd1b")
+
+[node name="AudioListener2D" type="AudioListener2D" parent="Player"]
+
+[node name="HP_bar" parent="." node_paths=PackedStringArray("parent") instance=ExtResource("3_315k5")]
+visible = false
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -45.0
+offset_top = 70.0
+offset_right = 49.0
+offset_bottom = 86.0
+grow_horizontal = 1
+grow_vertical = 1
+pivot_offset = Vector2(62, 9)
+parent = NodePath("../Player")
+
+[connection signal="secondary_weapon_draw" from="Player" to="Player/HUD" method="_on_player_secondary_weapon_draw"]
+[connection signal="weapon_changed" from="Player" to="Player/HUD" method="_on_player_weapon_changed"]
+[connection signal="weapon_draw" from="Player" to="Player/HUD" method="_on_player_weapon_draw"]
+[connection signal="animation_finished" from="Player/AnimationPlayer" to="Player" method="_on_animation_player_animation_finished"]
+[connection signal="animation_started" from="Player/AnimationPlayer" to="Player" method="_on_animation_player_animation_started"]
+[connection signal="body_entered" from="Player/Radar" to="Player/HUD" method="_on_radar_body_entered"]
+[connection signal="body_exited" from="Player/Radar" to="Player/HUD" method="_on_radar_body_exited"]
+[connection signal="finished" from="Player/AudioPlayer/Audio_start" to="Player" method="_on_audio_start_finished"]
+[connection signal="pressed" from="Player/HUD/Inventory/ColorRect/HBoxContainer/VBoxContainer/ButtonInv" to="Player/HUD/Inventory" method="_on_button_inv_pressed"]
+[connection signal="pressed" from="Player/HUD/Inventory/ColorRect/HBoxContainer/VBoxContainer/ButtonWpn" to="Player/HUD/Inventory" method="_on_button_2_pressed"]
+[connection signal="pressed" from="Player/HUD/Inventory/ColorRect/HBoxContainer/VBoxContainer/ButtonUpg" to="Player/HUD/Inventory" method="_on_button_upg_pressed"]
+[connection signal="gui_input" from="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer3/Button" to="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades" method="_on_button_gui_input"]
+[connection signal="mouse_entered" from="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer3/Button" to="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer3/Button" to="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades" method="_on_button_pressed"]
+[connection signal="gui_input" from="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer3/Button2" to="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades" method="_on_button_2_gui_input"]
+[connection signal="mouse_entered" from="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer3/Button2" to="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades" method="_on_button_2_mouse_entered"]
+[connection signal="pressed" from="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades/VBoxContainer3/Button2" to="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades" method="_on_button_2_pressed"]
+[connection signal="gui_input" from="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun/ammo3" to="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades" method="_on_item_list_gui_input"]
+[connection signal="gui_input" from="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun/ammo3" to="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost" method="_on_item_list_gui_input"]
+[connection signal="gui_input" from="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun/damage3" to="Player/HUD/Inventory/ColorRect/HBoxContainer/Upgrades" method="_on_damage_3_gui_input"]
+[connection signal="gui_input" from="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/Node2D/MachineGun/damage3" to="Player/HUD/Inventory/ColorRect/HBoxContainer/Cost" method="_on_damage_3_gui_input"]
+[connection signal="pressed" from="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/ButtonUp" to="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons" method="_on_button_up_pressed"]
+[connection signal="pressed" from="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons/ButtonDown" to="Player/HUD/Inventory/ColorRect/HBoxContainer/Weapons" method="_on_button_down_pressed"]
+[connection signal="timeout" from="Player/HUD/Timer" to="Player" method="_on_timer_timeout"]

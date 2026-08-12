@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Vrstva_2" data-name="Vrstva 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31.14 115.44">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        fill: #62bfb4;
+      }
+    </style>
+  </defs>
+  <g id="Vrstva_1-2" data-name="Vrstva 1">
+    <g>
+      <g>
+        <polygon class="cls-1" points="30.16 67.59 30.16 114.47 .98 114.47 .98 67.92 3.78 65.08 27.52 65.08 30.16 67.59"/>
+        <path class="cls-2" d="M31.14,67.17v48.27H0v-47.92l3.37-3.43h24.54l3.23,3.08ZM29.18,113.49v-45.48l-2.05-1.96H4.19l-2.24,2.27v45.16h27.22Z"/>
+      </g>
+      <g>
+        <path class="cls-2" d="M23.11,64.42v.15h-4.6V.5h4.6v63.92ZM18.84,64.27h3.95V.8h-3.95v63.48Z"/>
+        <path class="cls-2" d="M23.61,65.07h-5.6V0h5.6v65.07ZM19.34,63.77h2.95V1.3h-2.95v62.48Z"/>
+      </g>
+      <g>
+        <path class="cls-2" d="M18.44,63.56h-5.73V.16h5.73v63.41ZM13.7,62.56h3.73V1.16h-3.73v61.41Z"/>
+        <path class="cls-2" d="M18.62,63.71h-6.1V.01h6.1v63.7ZM13.88,62.42h3.37V1.3h-3.37v61.12Z"/>
+      </g>
+      <g>
+        <path class="cls-2" d="M13.21,64.46h-5.27V.16h5.27v64.3ZM8.94,63.46h3.27V1.16h-3.27v62.3Z"/>
+        <path class="cls-2" d="M13.38,64.61h-5.6V.01h5.6v64.6ZM9.1,63.32h2.95V1.31h-2.95v62.01Z"/>
+      </g>
+      <g>
+        <rect class="cls-2" x="13.99" y="-3.55" width="3.36" height="15.38" transform="translate(11.53 19.81) rotate(-90)"/>
+        <path class="cls-2" d="M23.76,2.07v4.14H7.58V2.07h16.18ZM22.96,5.43v-2.58h-14.58v2.58h14.58Z"/>
+      </g>
+      <g>
+        <rect class="cls-2" x="13.99" y="2.57" width="3.36" height="15.38" transform="translate(5.41 25.93) rotate(-90)"/>
+        <path class="cls-2" d="M23.76,8.19v4.14H7.58v-4.14h16.18ZM22.96,11.55v-2.58h-14.58v2.58h14.58Z"/>
+      </g>
+      <g>
+        <rect class="cls-2" x="13.99" y="29.4" width="3.35" height="15.38" transform="translate(-21.42 52.76) rotate(-90)"/>
+        <path class="cls-2" d="M23.76,35.03v4.13H7.58v-4.13h16.18ZM22.96,38.38v-2.57h-14.58v2.57h14.58Z"/>
+      </g>
+      <g>
+        <rect class="cls-2" x="13.99" y="54.81" width="3.36" height="15.38" transform="translate(-46.83 78.17) rotate(-90)"/>
+        <path class="cls-2" d="M23.76,60.43v4.14H7.58v-4.14h16.18ZM22.96,63.78v-2.57h-14.58v2.57h14.58Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

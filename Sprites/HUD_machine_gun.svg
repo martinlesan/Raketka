@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Vrstva_2" data-name="Vrstva 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34.36 114.94">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        fill: #62bfb4;
+      }
+    </style>
+  </defs>
+  <g id="Vrstva_1-2" data-name="Vrstva 1">
+    <g>
+      <g>
+        <rect class="cls-1" x="11.68" y="54.22" width="21.29" height="59.35"/>
+        <path class="cls-2" d="M34.36,52.84v62.11H10.3v-62.11h24.05ZM31.6,112.18v-56.59H13.06v56.59h18.54Z"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="1.7" y="71.28" width="10.3" height="36.38"/>
+        <path class="cls-2" d="M13.06,69.9v39.14H0v-39.14h13.06ZM10.3,106.29v-33.62H2.76v33.62h7.54Z"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="17" y="43.08" width="12.13" height="11.14"/>
+        <path class="cls-2" d="M30.51,41.7v13.9h-14.89v-13.9h14.89ZM27.75,52.84v-8.38h-9.37v8.38h9.37Z"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="20.88" y="1.38" width="5.39" height="41.25"/>
+        <path class="cls-2" d="M27.65,0v44.01h-8.15V0h8.15ZM24.89,41.25V2.76h-2.63v38.49h2.63Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

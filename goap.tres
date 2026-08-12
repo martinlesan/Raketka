@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GOAP" load_steps=2 format=3 uid="uid://b7hfg0tori8kw"]
+
+[ext_resource type="Script" path="res://ai_goap.gd" id="1_2pqvk"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_2pqvk")
+promena = 0

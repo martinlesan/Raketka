@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://b04bcrnlg5cal"]
+
+[ext_resource type="Script" path="res://hvezda.gd" id="1_ulc4w"]
+
+[node name="Hvezda" type="Node2D"]
+script = ExtResource("1_ulc4w")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)

@@ -1,0 +1,468 @@
+[gd_scene load_steps=48 format=3 uid="uid://q82rww7sorhw"]
+
+[ext_resource type="Script" path="res://boom.gd" id="1_lsg25"]
+[ext_resource type="Shader" path="res://shockwave.gdshader" id="2_6532c"]
+[ext_resource type="Texture2D" uid="uid://c2eqqjj81ifm7" path="res://Sprites/Ctverec.svg" id="3_7i3g1"]
+[ext_resource type="Shader" path="res://ztmaveni.gdshader" id="4_k3lq0"]
+[ext_resource type="AudioStream" uid="uid://dib5p63lccqxr" path="res://Zvuky/boom.wav" id="5_i86ue"]
+
+[sub_resource type="Gradient" id="Gradient_o46lt"]
+colors = PackedColorArray(0.966667, 1, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6s51v"]
+gradient = SubResource("Gradient_o46lt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m0t1o"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 200.0
+initial_velocity_max = 400.0
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 6.0
+color_ramp = SubResource("GradientTexture1D_6s51v")
+
+[sub_resource type="Curve" id="Curve_3j8hu"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.267964, 0.208446), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0410015, 0.0410015, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_bt83v"]
+curve = SubResource("Curve_3j8hu")
+
+[sub_resource type="Gradient" id="Gradient_t4daw"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.541176)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4uq2x"]
+gradient = SubResource("Gradient_t4daw")
+
+[sub_resource type="Gradient" id="Gradient_1w3tc"]
+offsets = PackedFloat32Array(0, 0.270386, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.63, 0.63, 0.63, 0.282353, 0.48, 0.48, 0.48, 0.0509804)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_pt55m"]
+gradient = SubResource("Gradient_1w3tc")
+
+[sub_resource type="Curve" id="Curve_58l30"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_sn23d"]
+curve = SubResource("Curve_58l30")
+
+[sub_resource type="Curve" id="Curve_gbc1i"]
+bake_resolution = 1000
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.00973054, 0), -102.471, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_05xym"]
+curve = SubResource("Curve_gbc1i")
+
+[sub_resource type="Curve" id="Curve_s072r"]
+max_value = 2.0
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.627245, 1.40633), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_kopmi"]
+curve = SubResource("Curve_s072r")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hrnre"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 20.0
+initial_velocity_max = 200.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+orbit_velocity_min = -0.0199999
+orbit_velocity_max = 0.0200001
+radial_velocity_min = -2.00002
+radial_velocity_max = 20.0
+radial_velocity_curve = SubResource("CurveTexture_05xym")
+gravity = Vector3(0, 0, 0)
+damping_min = 250.0
+damping_max = 255.0
+damping_curve = SubResource("CurveTexture_sn23d")
+scale_min = 10.0
+scale_max = 20.0
+scale_curve = SubResource("CurveTexture_kopmi")
+color_ramp = SubResource("GradientTexture1D_pt55m")
+color_initial_ramp = SubResource("GradientTexture1D_4uq2x")
+alpha_curve = SubResource("CurveTexture_bt83v")
+
+[sub_resource type="Curve" id="Curve_83v0l"]
+_data = [Vector2(0.0247006, 0), 0.0, 0.0, 0, 0, Vector2(0.0321856, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ptm3m"]
+curve = SubResource("Curve_83v0l")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qxmvy"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 200.0
+initial_velocity_max = 300.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+orbit_velocity_min = -0.0199999
+orbit_velocity_max = 0.0200001
+radial_velocity_min = 1000.0
+radial_velocity_max = 1200.0
+radial_velocity_curve = SubResource("CurveTexture_05xym")
+gravity = Vector3(0, 0, 0)
+damping_min = 10000.0
+damping_max = 10000.0
+damping_curve = SubResource("CurveTexture_ptm3m")
+scale_min = 10.0
+scale_max = 20.0
+scale_curve = SubResource("CurveTexture_kopmi")
+color_ramp = SubResource("GradientTexture1D_pt55m")
+color_initial_ramp = SubResource("GradientTexture1D_4uq2x")
+alpha_curve = SubResource("CurveTexture_bt83v")
+
+[sub_resource type="Gradient" id="Gradient_bljt6"]
+offsets = PackedFloat32Array(0, 0.351931, 0.639485)
+colors = PackedColorArray(1, 0.933333, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_exsdc"]
+gradient = SubResource("Gradient_bljt6")
+
+[sub_resource type="Curve" id="Curve_y5a31"]
+max_value = 100.0
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.462575, 100), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_y4nbs"]
+curve = SubResource("Curve_y5a31")
+
+[sub_resource type="Curve" id="Curve_w30y4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.44012, 0.304199), 0.0, 0.0, 0, 0, Vector2(0.649701, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_hxesj"]
+curve = SubResource("Curve_w30y4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7b2g0"]
+lifetime_randomness = 0.43
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 263.57
+initial_velocity_max = 624.04
+gravity = Vector3(0, 0, 0)
+damping_min = 300.0
+damping_max = 300.0
+damping_curve = SubResource("CurveTexture_y4nbs")
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_hxesj")
+color_ramp = SubResource("GradientTexture1D_exsdc")
+
+[sub_resource type="Gradient" id="Gradient_t6rou"]
+offsets = PackedFloat32Array(0, 0.660517)
+colors = PackedColorArray(1, 1, 1, 1, 0.62, 0.62, 0.62, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pi7ra"]
+gradient = SubResource("Gradient_t6rou")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.875445, 0.151601)
+
+[sub_resource type="Curve" id="Curve_o7lst"]
+max_value = 100.0
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 100), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_0vd0y"]
+curve = SubResource("Curve_o7lst")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fwpyh"]
+lifetime_randomness = 0.43
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 263.57
+initial_velocity_max = 624.04
+gravity = Vector3(0, 0, 0)
+damping_min = 100.0
+damping_max = 100.0
+damping_curve = SubResource("CurveTexture_0vd0y")
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_hxesj")
+color_ramp = SubResource("GradientTexture1D_exsdc")
+
+[sub_resource type="Shader" id="Shader_xvcpe"]
+code = "shader_type canvas_item;
+
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture;
+uniform float camera_zoom = 1.0;
+
+uniform vec2 center = vec2(0.5, 0.5); // nyní v lokálních UV (0–1)
+uniform float force = 0.03;
+uniform float size = 0.2;
+uniform float thickness = 0.05;
+
+
+void fragment() {
+    // Lokální UV (jen oblast ColorRect)
+    vec2 uv = UV;
+
+    float ratio = SCREEN_PIXEL_SIZE.x / SCREEN_PIXEL_SIZE.y;
+    vec2 scaledUV = (uv - vec2(0.5, 0.0)) / vec2(ratio, 1.0) + vec2(0.5, 0.0);
+
+    float dist = length(scaledUV - center);
+
+    float mask =
+        (1.0 - smoothstep((size / camera_zoom) - 0.1, (size / camera_zoom), dist)) *
+        smoothstep((size / camera_zoom) - thickness - 0.1, (size / camera_zoom) - thickness, dist);
+
+    vec2 disp = normalize(scaledUV - center) * (force / camera_zoom) * mask;
+
+    // Převedeme lokální UV na screen UV
+    vec2 screen_uv = SCREEN_UV - disp;
+
+    COLOR = texture(SCREEN_TEXTURE, screen_uv);
+}
+//void light() {
+	// Called for every pixel for every light affecting the CanvasItem.
+	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xshlx"]
+resource_local_to_scene = true
+shader = SubResource("Shader_xvcpe")
+shader_parameter/camera_zoom = 1.0
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/force = 1.0
+shader_parameter/size = 0.0
+shader_parameter/thickness = 0.0
+
+[sub_resource type="Shader" id="Shader_aj5w7"]
+code = "shader_type canvas_item;
+
+uniform float radius = 0.0;
+uniform float thickness = 0.1;
+uniform float strength = 0.02;
+
+void fragment() {
+    vec2 uv = UV - vec2(0.5);
+    float dist = length(uv);
+
+    float ring = smoothstep(radius, radius - 0.02, dist) *
+                 smoothstep(radius - thickness, radius - thickness - 0.02, dist);
+
+    vec2 offset = normalize(uv) * ring * strength;
+
+    COLOR = vec4(vec3(1.0), ring);
+}
+//void light() {
+	// Called for every pixel for every light affecting the CanvasItem.
+	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eltrg"]
+resource_local_to_scene = true
+shader = SubResource("Shader_aj5w7")
+shader_parameter/radius = 1.88
+shader_parameter/thickness = 1.695
+shader_parameter/strength = 0.02
+
+[sub_resource type="Gradient" id="Gradient_pc8kp"]
+offsets = PackedFloat32Array(0, 0.692641)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8ko8a"]
+gradient = SubResource("Gradient_pc8kp")
+fill = 1
+fill_from = Vector2(0.5, 0.472)
+
+[sub_resource type="Animation" id="Animation_dqr6v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:material:shader_parameter/force")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_bvoyh"]
+resource_name = "Shockwave"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:material:shader_parameter/force")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.04, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rde1n"]
+_data = {
+"RESET": SubResource("Animation_dqr6v"),
+"Shockwave": SubResource("Animation_bvoyh")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_24rvs"]
+shader = ExtResource("2_6532c")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/force = 1.0
+shader_parameter/size = 0.0
+shader_parameter/thickness = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8wloe"]
+shader = ExtResource("4_k3lq0")
+shader_parameter/dark_strength = 0.5
+
+[node name="Boom" type="GPUParticles2D"]
+emitting = false
+amount = 500
+process_material = SubResource("ParticleProcessMaterial_m0t1o")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.8
+randomness = 0.2
+script = ExtResource("1_lsg25")
+
+[node name="Smoke" type="GPUParticles2D" parent="."]
+z_index = -1
+emitting = false
+amount = 3000
+process_material = SubResource("ParticleProcessMaterial_hrnre")
+lifetime = 10.0
+one_shot = true
+explosiveness = 0.98
+
+[node name="Smoke2" type="GPUParticles2D" parent="."]
+z_index = 1
+emitting = false
+amount = 3000
+process_material = SubResource("ParticleProcessMaterial_qxmvy")
+lifetime = 10.0
+one_shot = true
+speed_scale = 2.0
+explosiveness = 0.98
+
+[node name="Explosion" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_7b2g0")
+texture = SubResource("GradientTexture2D_pi7ra")
+one_shot = true
+explosiveness = 0.77
+
+[node name="Explosion2" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_fwpyh")
+texture = SubResource("GradientTexture2D_pi7ra")
+one_shot = true
+explosiveness = 0.93
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_xshlx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer"]
+visible = false
+material = SubResource("ShaderMaterial_eltrg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer"]
+visible = false
+material = SubResource("ShaderMaterial_eltrg")
+position = Vector2(627, 320)
+scale = Vector2(5.54688, 5.54688)
+texture = SubResource("GradientTexture2D_8ko8a")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer"]
+libraries = {
+"": SubResource("AnimationLibrary_rde1n")
+}
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_24rvs")
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_rde1n")
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(625, 304)
+scale = Vector2(3.855, 3.855)
+texture = ExtResource("3_7i3g1")
+
+[node name="Ztmaveni" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_8wloe")
+offset_left = 223.0
+offset_top = 160.0
+offset_right = 557.0
+offset_bottom = 494.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_i86ue")
+volume_db = 4.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_i86ue")
+volume_db = 10.0
+panning_strength = 3.0
+
+[connection signal="finished" from="." to="." method="_on_finished"]
+[connection signal="finished" from="Smoke" to="." method="_on_gpu_particles_2d_finished"]
+[connection signal="finished" from="Smoke2" to="." method="_on_gpu_particles_2d_finished"]

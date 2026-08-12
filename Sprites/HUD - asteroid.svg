@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Vrstva_2" data-name="Vrstva 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 89.57 97.91">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #62bfb4;
+      }
+    </style>
+  </defs>
+  <g id="Vrstva_1-2" data-name="Vrstva 1">
+    <g>
+      <rect class="cls-1" x=".17" y="95.51" width="32.13" height="1.38"/>
+      <path class="cls-1" d="M32.42,97.02H.04v-1.63h32.38v1.63ZM.29,96.77h31.88v-1.13H.29v1.13Z"/>
+    </g>
+    <g>
+      <rect class="cls-1" x="-15.15" y="80.04" width="32.13" height="1.57" transform="translate(81.74 79.92) rotate(90)"/>
+      <path class="cls-1" d="M1.82,97.02H0v-32.38h1.82v32.38ZM.25,96.77h1.32v-31.88H.25v31.88Z"/>
+    </g>
+    <g>
+      <rect class="cls-1" x="57.27" y=".12" width="32.13" height="1.38" transform="translate(146.67 1.63) rotate(180)"/>
+      <path class="cls-1" d="M89.53,1.63h-32.38V0h32.38v1.63ZM57.4,1.38h31.88V.25h-31.88v1.13Z"/>
+    </g>
+    <g>
+      <rect class="cls-1" x="72.59" y="15.4" width="32.13" height="1.57" transform="translate(72.47 104.85) rotate(-90)"/>
+      <path class="cls-1" d="M89.57,32.38h-1.82V0h1.82v32.38ZM87.99,32.13h1.32V.25h-1.32v31.88Z"/>
+    </g>
+    <g>
+      <rect class="cls-1" x="81.65" y="91.8" width="10.51" height="1.38" transform="translate(-5.59 179.39) rotate(-90)"/>
+      <path class="cls-1" d="M87.72,97.87h-1.63v-10.76h1.63v10.76ZM86.33,97.62h1.13v-10.26h-1.13v10.26Z"/>
+    </g>
+    <g>
+      <rect class="cls-1" x="77.64" y="96.21" width="9.96" height="1.57"/>
+      <path class="cls-1" d="M87.72,97.91h-10.21v-1.82h10.21v1.82ZM77.76,97.66h9.71v-1.32h-9.71v1.32Z"/>
+    </g>
+    <g>
+      <rect class="cls-1" x="-3.86" y="7.28" width="10.51" height="1.38" transform="translate(9.37 6.59) rotate(90)"/>
+      <path class="cls-1" d="M2.21,13.36H.57V2.6h1.63v10.76ZM.82,13.11h1.13V2.85H.82v10.26Z"/>
+    </g>
+    <g>
+      <rect class="cls-1" x=".7" y="2.68" width="9.96" height="1.57" transform="translate(11.36 6.93) rotate(180)"/>
+      <path class="cls-1" d="M10.78,4.38H.57v-1.82h10.21v1.82ZM.82,4.13h9.71v-1.32H.82v1.32Z"/>
+    </g>
+  </g>
+</svg>

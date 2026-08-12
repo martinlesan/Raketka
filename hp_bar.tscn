@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://cj6ebidnofvug"]
+
+[ext_resource type="Script" path="res://hp_bar.gd" id="1_niih0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cbkwe"]
+bg_color = Color(0.973, 0, 0.149, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bmp0n"]
+bg_color = Color(0, 0.960784, 0.0784314, 1)
+
+[node name="HP_bar" type="ProgressBar"]
+anchors_preset = -1
+anchor_right = 0.061
+anchor_bottom = 0.025
+offset_right = -0.272003
+offset_bottom = -0.200001
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(35, 8)
+theme_override_styles/background = SubResource("StyleBoxFlat_cbkwe")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bmp0n")
+show_percentage = false
+script = ExtResource("1_niih0")

@@ -1,0 +1,10 @@
+[gd_resource type="CanvasTexture" load_steps=4 format=3 uid="uid://v0k1lrjey5px"]
+
+[ext_resource type="Texture2D" uid="uid://dcf33dyrpkhgd" path="res://Sprites/Materialy/iron.svg" id="1_kgsjy"]
+[ext_resource type="Texture2D" uid="uid://cjt4sgnf8m4v7" path="res://Sprites/Materialy/zlato_normal.svg" id="2_bcrir"]
+[ext_resource type="Texture2D" uid="uid://0yuw2wgunvh4" path="res://Sprites/Materialy/zlato_cernabiila2.svg" id="3_c888g"]
+
+[resource]
+diffuse_texture = ExtResource("1_kgsjy")
+normal_texture = ExtResource("2_bcrir")
+specular_texture = ExtResource("3_c888g")

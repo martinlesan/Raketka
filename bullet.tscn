@@ -1,0 +1,85 @@
+[gd_scene load_steps=10 format=3 uid="uid://cnb8tj8mxqwce"]
+
+[ext_resource type="Texture2D" uid="uid://bv3bogn3j8pmi" path="res://Sprites/Kulka.svg" id="1_coanl"]
+[ext_resource type="Script" path="res://bullet.gd" id="1_res1x"]
+[ext_resource type="Texture2D" uid="uid://corks706fvf83" path="res://Sprites/trail.png" id="3_g5s3f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6vrnf"]
+size = Vector2(888, 74)
+
+[sub_resource type="Gradient" id="Gradient_jt2s0"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_22123"]
+gradient = SubResource("Gradient_jt2s0")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.914591, 0.261922)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5oq3b"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 2000.0
+initial_velocity_max = 2000.0
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 4.0
+color = Color(1, 1, 0, 1)
+
+[sub_resource type="Curve" id="Curve_ndptd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.104971), -1.18076, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_xwlp7"]
+colors = PackedColorArray(1, 1, 0, 1, 0, 0, 0, 0)
+
+[node name="Bullet" type="CharacterBody2D"]
+scale = Vector2(0.045, 0.045)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_res1x")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 1)
+texture = ExtResource("1_coanl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_6vrnf")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(500, 0)
+collision_mask = 11
+hit_from_inside = true
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(3.05176e-05, 0)
+scale = Vector2(3.16556, 2.37417)
+color = Color(1, 1, 0, 1)
+energy = 10.0
+texture = SubResource("GradientTexture2D_22123")
+texture_scale = 3.51
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+z_index = -4
+offset_left = -2311.0
+offset_top = -1089.0
+offset_right = 2044.0
+offset_bottom = 1000.0
+color = Color(0.0627451, 0.0470588, 0.0941176, 1)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+emitting = false
+process_material = SubResource("ParticleProcessMaterial_5oq3b")
+one_shot = true
+explosiveness = 0.8
+
+[node name="Line2D" type="Line2D" parent="."]
+points = PackedVector2Array(-260, 0, -1800, 0)
+width = 130.0
+width_curve = SubResource("Curve_ndptd")
+gradient = SubResource("Gradient_xwlp7")
+texture = ExtResource("3_g5s3f")
+texture_mode = 1
+begin_cap_mode = 2
