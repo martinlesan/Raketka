@@ -40,7 +40,9 @@ Veškerý obsah hry jsem vytvořil samostatně.
 
 ![Ukázka ze hry](screenshots/gameplay.png)
 
-![Souboj s nepřáteli](screenshots/combat.png)
+![Particle efekty](screenshots/flying.png)
+
+![Raketa v letu](screenshots/rocket.png)
 
 ## Stav projektu
 
